@@ -1,0 +1,5 @@
+build/
+*.o
+hello
+# keep screenshots out until email addresses are blurred
+docs/screenshots/

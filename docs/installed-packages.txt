@@ -1,0 +1,489 @@
+
+  QNX® Software Development Platform 8.0 Stable (8.0 Build 141) [com.qnx.qnx800/8.0.0.00141T202311271501L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+      License Supplement Link: http://www.qnx.com/download/feature.html?programid=51625
+  QNX® SDP 8.0 QNX® DEVELOPMENT LICENSE AGREEMENT Stable (0.4 Build 135) [com.qnx.qnx800.eula.qdl/0.4.0.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  Tools - Condensed File Systems (Linux 64-bit) Stable (8.0 Build 135) [com.qnx.qnx800.host.linux.x86_64.cndfs/8.0.0.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  Tools - mkshadow Utility (Linux 64-bit) Stable (8.0 Build 135) [com.qnx.qnx800.host.linux.x86_64.mkshadow/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  Tools - Binary Security Check Utility (Linux 64-bit) Stable (8.0 Build 135) [com.qnx.qnx800.host.linux.x86_64.qchecksec/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  Utilities - Kernel Dump Server for GDB (Linux 64-bit) Stable (8.0 Build 135) [com.qnx.qnx800.host.linux.x86_64.utils.kdserver/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 libffi Stable (3.2.1 Build 21) [com.qnx.qnx800.osr.libffi/3.2.1.00021T202311191417L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - Core Stable (8.0 Build 135) [com.qnx.qnx800.target.base/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - libcache Stable (8.0 Build 135) [com.qnx.qnx800.target.base.libcache/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - libdrvr Stable (8.0 Build 443) [com.qnx.qnx800.target.base.libdrvr/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - libelf Stable (8.0 Build 135) [com.qnx.qnx800.target.base.libelf/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - Shutdown Stable (8.0 Build 135) [com.qnx.qnx800.target.base.shutdown/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - System Launch Manager Stable (8.0 Build 135) [com.qnx.qnx800.target.base.slm/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Connectivity - CAN Stable (8.0 Build 443) [com.qnx.qnx800.target.connectivity.can/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Drivers - DMA Stable (8.0 Build 443) [com.qnx.qnx800.target.drivers.dma/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Drivers - DVFS Stable (8.0 Build 443) [com.qnx.qnx800.target.drivers.dvfs/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Filesystems - CAM Layer Stable (8.0 Build 443) [com.qnx.qnx800.target.fs.cam/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 QNX OS (BSP Components) Stable (8.0 Build 443) [com.qnx.qnx800.target.hw/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - Device Publisher Library Stable (8.0 Build 443) [com.qnx.qnx800.target.os_services.libdevice_publisher/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 OS Services - QNX Helper Library Stable (8.0 Build 135) [com.qnx.qnx800.target.os_services.libqh/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Kalman Filtering Library Stable (8.0 Build 443) [com.qnx.qnx800.target.screen.kalman/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Security - Authentication Stable (8.0 Build 135) [com.qnx.qnx800.target.security.authentication/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Security - Crypto - PKCS#11 Crypto Layer Stable (8.0 Build 135) [com.qnx.qnx800.target.security.crypto.pkcs11/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Security - Crypto - QNX Cryptography Library Tools Stable (8.0 Build 135) [com.qnx.qnx800.target.security.crypto.qcrypto.tools/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Security - Pluggable Authentication Module (PAM) Support Stable (8.0 Build 135) [com.qnx.qnx800.target.security.pam/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Security - Random Service and Entropy Libraries Stable (8.0 Build 135) [com.qnx.qnx800.target.security.random/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Character-set Conversion Package Stable (8.0 Build 135) [com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 USB - DCD UT Stable (8.0 Build 443) [com.qnx.qnx800.target.usb.dcd.ut/0.0.1.00443T202311201012L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - C Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.c/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - D Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.d/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - E Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.e/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - F Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.f/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - G Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.g/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - H Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.h/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - I Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.i/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - N Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.n/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - P Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.p/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - R Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.r/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - S Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.s/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - U Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.u/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - W Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.w/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - X Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.base.x/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+  QNX® SDP 8.0 Utilities - utlfd Stable (8.0 Build 135) [com.qnx.qnx800.target.utils.utlfd/0.0.1.00135T202311191043L]
+      Release Notes: https://www.qnx.com/developers/articles/rel_7063_0.html
+
+  QNX® SDP Host Tools (Linux 64-bit) Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64/0.0.1.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Tools - Binutils (Linux 64-bit) Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.binutils/2.43.0.00101T202411221147L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Tools - Dumpefs Utility (Linux 64-bit) Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.dumpefs/0.0.1.00007T202411221949L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - ELF Utilities (Linux 64-bit) Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.elfnote/0.0.2.00009T202411221949L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Tools - QNX Heartbeat Utility Linux Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.heartbeat/8.0.0.00072T202411221948L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Tools - QNX Licensing Utilities Linux Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.qlicense/8.0.0.00114T202411221950L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - Usemsg Utility (Linux 64-bit) Stable (GA8.0.2) [com.qnx.qnx800.host.linux.x86_64.usemsg/1.0.0.00003T202411221950L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - Bootfiles Stable (GA8.0.2) [com.qnx.qnx800.target.base.bootfiles/0.1.0.00021T202411230047L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - ELF Utilities Stable (GA8.0.2) [com.qnx.qnx800.target.base.elf/0.0.2.00009T202411221949L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - IPL Support Stable (GA8.0.2) [com.qnx.qnx800.target.base.ipl/0.1.0.00006T202411230051L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 BSP - IPL Utils Stable (GA8.0.2) [com.qnx.qnx800.target.base.ipl.utils/0.1.0.00006T202411230051L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 OS Services - Math Library Stable (GA8.0.2) [com.qnx.qnx800.target.base.libm/0.0.2.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Utilities - Ncurses Library and Utilities Stable (GA8.0.2) [com.qnx.qnx800.target.base.text.ncurses/0.0.2.00012T202411230232L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Tools - Target Binutils (QNX OS) Stable (GA8.0.2) [com.qnx.qnx800.target.binutils/2.43.0.00101T202411221147L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 BSP - I2C Utils Stable (GA8.0.2) [com.qnx.qnx800.target.bsp.i2c.utils/0.1.0.00006T202411230100L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - CAN Utils Stable (GA8.0.2) [com.qnx.qnx800.target.connectivity.can.utils/0.1.0.00009T202411230055L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Documentation Stable (GA8.0.2) [com.qnx.qnx800.target.docs.plugins/0.0.1.00599T202412040959L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Device Input - Keyboard Stable (GA8.0.2) [com.qnx.qnx800.target.input.keyboard/0.1.0.00007T202411230047L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Microkernel - kdumper Stable (GA8.0.2) [com.qnx.qnx800.target.microkernel.kdumper/0.0.2.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 SMMUMAN Client API Stable (GA8.0.2) [com.qnx.qnx800.target.os_services.smmu.api/0.0.2.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Backward Compatible Library Stable (GA8.0.2) [com.qnx.qnx800.target.pci.compat/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Debug Stable (GA8.0.2) [com.qnx.qnx800.target.pci.debug/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI HW Module x86 Stable (GA8.0.2) [com.qnx.qnx800.target.pci.hw.x86/3.1.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Server Module Error Event Handling Stable (GA8.0.2) [com.qnx.qnx800.target.pci.srvrmod_error_handling/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Server Module Event Handling Stable (GA8.0.2) [com.qnx.qnx800.target.pci.srvrmod_event/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Server Module MISC Stable (GA8.0.2) [com.qnx.qnx800.target.pci.srvrmod_misc/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Utils Stable (GA8.0.2) [com.qnx.qnx800.target.pci.utils/3.0.0.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Qscan Tool Stable (GA8.0.2) [com.qnx.qnx800.target.qscan/0.0.2.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Utilities - L Stable (GA8.0.2) [com.qnx.qnx800.target.utils.base.l/0.0.2.02005T202411230033L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Utilities - hardware Stable (GA8.0.2) [com.qnx.qnx800.target.utils.hw/0.2.0.00014T202411230051L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+  QNX® SDP 8.0 Utilities - dumpefs Utility (QNX OS) Stable (GA8.0.2) [com.qnx.qnx800.target.utils.system.dumpefs/0.0.1.00007T202411221949L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_rn.html
+
+  Tools - Bison (Linux 64-bit) Stable (GA8.0.1) [com.qnx.qnx800.host.linux.x86_64.bison/0.0.1.00282T202404151301L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_host_tools.html
+  Tools - Third Party Build Tools (Linux 64-bit) Stable (GA8.0.1) [com.qnx.qnx800.host.linux.x86_64.build.thirdparty/0.0.1.00282T202404151301L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_host_tools.html
+  Tools - IDE Hooks (Linux 64-bit) Stable (GA8.0.1) [com.qnx.qnx800.host.linux.x86_64.idehooks/0.0.1.00282T202404151301L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_host_tools.html
+
+  QNX® SDP 8.0 Tools - Image Filesystem (IFS) Dump Utility (Linux 64-bit) Stable (GA8.0.5) [com.qnx.qnx800.host.linux.x86_64.dumpifs/1.2.0.00014T202605190942L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  Tools - Host Filesystem Utilities (Linux 64-bit) Stable (GA8.0.5) [com.qnx.qnx800.host.linux.x86_64.fsutils/0.1.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  Tools - Miscellaneous (Linux 64-bit) Stable (GA8.0.5) [com.qnx.qnx800.host.linux.x86_64.misc/0.1.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  Tools - Secure Filesystem Image Utilities (Linux 64-bit) Stable (GA8.0.5) [com.qnx.qnx800.host.linux.x86_64.mkqfs/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  SDP Setup Scripts Stable (GA8.0.5) [com.qnx.qnx800.host.qnxsdp_env/0.1.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Toybox Command-line Utility (0.8.11) Stable (GA8.0.5) [com.qnx.qnx800.osr.toybox/0.8.11.00051T202603161435L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Core OS & Screen Stable (GA8.0.5) [com.qnx.qnx800.target/0.1.1.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - Compression Library Package Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - Bzip2 Compression Library and Utilities Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.bz2/0.4.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - Zlib Compression Library Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.libz/0.4.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - LZ4 Compression Library Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.lz4/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - LZMA Compression Library and Utilities Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.lzma/0.4.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - LZO2 Compression Library Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.lzo2/0.4.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - Zstandard Compression Library Stable (GA8.0.5) [com.qnx.qnx800.target.base.compression.zstd/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS Services - libcatalog Stable (GA8.0.5) [com.qnx.qnx800.target.base.libcatalog/1.1.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 BSP - I2C Stable (GA8.0.5) [com.qnx.qnx800.target.bsp.i2c/1.0.0.00043T202605220102L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Filesystems - Filesystem condenser and access API Stable (GA8.0.5) [com.qnx.qnx800.target.fs.cndfs/0.1.1.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Filesystems - libgpt Stable (GA8.0.5) [com.qnx.qnx800.target.fs.gpt/0.1.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Screen Stable (GA8.0.5) [com.qnx.qnx800.target.graphics.group/4.3.0.00572T202605261514L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Device Input - HID Drivers Stable (GA8.0.5) [com.qnx.qnx800.target.input.devh/0.1.0.00018T202604301101L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 libcontainer Stable (GA8.0.5) [com.qnx.qnx800.target.microkernel.libcontainer/1.0.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Networking - io-sock rt Driver Stable (GA8.0.5) [com.qnx.qnx800.target.net.devs.rt/0.5.0.00006T202605051035L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Networking - iperf3 Stable (GA8.0.5) [com.qnx.qnx800.target.net.iperf3/0.5.0.00005T202601190904L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 OS services - mqueue Stable (GA8.0.5) [com.qnx.qnx800.target.os_services.mqueue/1.2.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Capabilities Stable (GA8.0.5) [com.qnx.qnx800.target.pci.capabilities/3.0.1.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Core Stable (GA8.0.5) [com.qnx.qnx800.target.pci.core.group/3.1.0.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Library Stable (GA8.0.5) [com.qnx.qnx800.target.pci.lib/3.0.4.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI HW Module Common Library Stable (GA8.0.5) [com.qnx.qnx800.target.pci.lib_hw_common/3.0.0.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI Server Stable (GA8.0.5) [com.qnx.qnx800.target.pci.server/3.2.1.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Connectivity - PCI UI Support Stable (GA8.0.5) [com.qnx.qnx800.target.pci.uisupport/3.0.1.03075T202605211339L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 QNX Process Launcher and Monitor Service Stable (GA8.0.6) [com.qnx.qnx800.target.qplms/2.0.1.00009T202602121736L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 QNX Process Launcher and Monitor Service - Utilities (QM) Stable (GA8.0.6) [com.qnx.qnx800.target.qplms.utils/2.0.1.00009T202602121736L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Lib JPEG Stable (GA8.0.5) [com.qnx.qnx800.target.screen.img_codecs.libjpeg/2.0.0.00014T202604151511L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Lib JPEG Stable (GA8.0.5) [com.qnx.qnx800.target.screen.img_codecs.libjpeg.10/2.0.0.00014T202604151511L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Libpng16 Stable (GA8.0.5) [com.qnx.qnx800.target.screen.img_codecs.libpng/2.0.0.00014T202605061416L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Libpng16 Stable (GA8.0.5) [com.qnx.qnx800.target.screen.img_codecs.libpng.16/2.0.0.00014T202605061416L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Security - Crypto - Crypto Device Stable (GA8.0.5) [com.qnx.qnx800.target.security.crypto.cryptodev/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Security - Crypto - QNX Cryptography Library Stable (GA8.0.5) [com.qnx.qnx800.target.security.crypto.qcrypto.core/0.5.0.00132T202605281115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 USB - DCD Stable (GA8.0.5) [com.qnx.qnx800.target.usb.dcd/0.1.0.00060T202605201516L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Utilities - libunwind Stable (GA8.0.5) [com.qnx.qnx800.target.utils.libunwind/1.8.2.00175T202605211154L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Utilities - dumpifs Utility (QNX OS) Stable (GA8.0.5) [com.qnx.qnx800.target.utils.system.dumpifs/1.2.1.00014T202605190942L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Utilities - dumpifs Utility (QNX OS) Stable (GA8.0.5) [com.qnx.qnx800.target.utils.system.dumpifs_nto/1.2.0.00014T202605190942L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+  QNX® SDP 8.0 Utilities - Valgrind Stable (GA8.0.5) [com.qnx.qnx800.target.utils.valgrind/3.17.0.00307T202605151458L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_rn.html
+
+  QNX® SDP 8.0 Tools - GCC (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.gcc/12.2.0.01008T202610011452L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - GDB (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.gdb/14.2.6.00337T202610012127L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - Image Filesystem (IFS) Building (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.mkifs/1.3.0.00032T202610012114L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - Filesystem Image Utilities (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.mkxfs/1.3.0.00033T202610061226L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - OpenSSL 3.0.22 (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.openssl/3.0.22.00012T202610012115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - Security Policies (Linux 64-bit) Stable (GA8.0.6) [com.qnx.qnx800.host.linux.x86_64.secpol/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Tools - QNX Image Builder Stable (GA8.0.6) [com.qnx.qnx800.host.mkqnximage/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - C++ Standard Library Stable (GA8.0.6) [com.qnx.qnx800.target.base.cpp/18.0.0.01506T202610011617L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - libforksafe_mutex Stable (GA8.0.6) [com.qnx.qnx800.target.base.libforksafe_mutex/2.7.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - libstartup Stable (GA8.0.6) [com.qnx.qnx800.target.base.libstartup/1.3.0.00024T202610012310L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - Makefiles Stable (GA8.0.6) [com.qnx.qnx800.target.base.mkfiles/0.2.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - Startup Support Stable (GA8.0.6) [com.qnx.qnx800.target.base.startup/0.2.0.00206T202610012317L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - Core Stable (GA8.0.6) [com.qnx.qnx800.target.fs.base/0.3.6.00021T202610201726L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - Block Filesystem Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.blkutils/0.3.2.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - DOS (FAT32/16/12) Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.dosfs/0.3.0.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - EXT2 (Linux) Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.extfs/0.3.1.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystem Notifications (inotify) Support Stable (GA8.0.6) [com.qnx.qnx800.target.fs.notify/0.3.2.00013T202610012323L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - QCFS Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.qcfs/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - Power Safe Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.qnx6fs/0.3.2.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - QNX Trusted Disk and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.qtdfs/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - Squash Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.squashfs/0.3.0.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - UDF Filesystem and Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.udffs/0.3.0.00020T202610012324L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Filesystems - Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.fs.utils/0.2.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 FSP Common Headers and Schemas Stable (GA8.0.6) [com.qnx.qnx800.target.fsp.common/1.0.0.00016T202609251152L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Libbacktrace Stable (GA8.0.6) [com.qnx.qnx800.target.libbacktrace/0.0.2.00103T202610012113L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Kernel and libc Stable (GA8.0.6) [com.qnx.qnx800.target.microkernel.core/2.8.0.00047T202610300907L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Microkernel - System Logger (slogger2) Stable (GA8.0.6) [com.qnx.qnx800.target.microkernel.slogger2/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Microkernel - Support Stable (GA8.0.6) [com.qnx.qnx800.target.microkernel.support/2.8.0.00047T202610300907L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Microkernel - Tools Stable (GA8.0.6) [com.qnx.qnx800.target.microkernel.tools/0.2.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock cgem Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devs.cgem/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock dwceqos Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devs.dwceqos/0.6.0.00015T202610012116L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock ffec Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devs.ffec/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock genet Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devs.genet/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock devs DDK Stable (GA8.0.6) [com.qnx.qnx800.target.net.devsddk/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock FDT Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devsfdt/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock PCI Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devspci/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock USB Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devsusb/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock Virtio Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.devsvirtio/0.6.0.00014T202610210541L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - Development Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.net.devutils/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock Stable (GA8.0.6) [com.qnx.qnx800.target.net.iosock/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - io-sock PHY Drivers Stable (GA8.0.6) [com.qnx.qnx800.target.net.modsphy/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - Netmap Stable (GA8.0.6) [com.qnx.qnx800.target.net.netmap/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - Networking File System Stable (GA8.0.6) [com.qnx.qnx800.target.net.nfs/0.6.0.00012T202610210714L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - PTP Stable (GA8.0.6) [com.qnx.qnx800.target.net.ptpd2/0.6.0.00026T202610012114L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - Unbound Stable (GA8.0.6) [com.qnx.qnx800.target.net.unbound/0.6.0.00012T202610012144L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Networking - Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.net.utils/0.6.0.00011T202610012146L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS services - kpipe Stable (GA8.0.6) [com.qnx.qnx800.target.os_services.kpipe/1.1.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - JSON Library Stable (GA8.0.6) [com.qnx.qnx800.target.os_services.libjson/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - Server Monitor Stable (GA8.0.6) [com.qnx.qnx800.target.os_services.server_monitor/1.3.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 System Memory Management Unit Manager (SMMUMAN) Service Stable (GA8.0.6) [com.qnx.qnx800.target.os_services.smmu.core/0.1.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Screen Base Graphics Stable (GA8.0.6) [com.qnx.qnx800.target.screen.base/4.3.1.00008T202610020004L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Image Codecs Stable (GA8.0.6) [com.qnx.qnx800.target.screen.img_codecs/10.0.1.00014T202610012359L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Lib GIF Stable (GA8.0.6) [com.qnx.qnx800.target.screen.img_codecs.libgif/2.0.1.00024T202610012335L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Lib GIF Stable (GA8.0.6) [com.qnx.qnx800.target.screen.img_codecs.libgif.7/2.0.1.00024T202610012335L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Lib TIFF Stable (GA8.0.6) [com.qnx.qnx800.target.screen.img_codecs.libtiff/3.0.0.00014T202610012353L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Lib TIFF Stable (GA8.0.6) [com.qnx.qnx800.target.screen.img_codecs.libtiff.9/3.0.0.00014T202610012353L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Screen Utilities Stable (GA8.0.6) [com.qnx.qnx800.target.screen.screen_utils/4.3.1.00008T202610020004L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 VNC server for QNX Screen Stable (GA8.0.6) [com.qnx.qnx800.target.screen.vncserv/4.2.1.00115T202610020016L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Security - Crypto - OpenSSL 3.0.22 Library Stable (GA8.0.6) [com.qnx.qnx800.target.security.crypto.openssl3/3.0.22.00012T202610012115L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Security - Security Policy - Core Stable (GA8.0.6) [com.qnx.qnx800.target.security.secpol/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Security - Security Policy - Support Stable (GA8.0.6) [com.qnx.qnx800.target.security.secpol.support/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Security - Security Policy - Tools Stable (GA8.0.6) [com.qnx.qnx800.target.security.secpol.tools/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 OS Services - GCC target contents Stable (GA8.0.6) [com.qnx.qnx800.target.tools.cpp/12.2.0.01008T202610011452L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - M Stable (GA8.0.6) [com.qnx.qnx800.target.utils.base.m/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - T Stable (GA8.0.6) [com.qnx.qnx800.target.utils.base.t/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - Debugging Tools Stable (GA8.0.6) [com.qnx.qnx800.target.utils.debugtools/0.2.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - GNU Awk Stable (GA8.0.6) [com.qnx.qnx800.target.utils.gawk/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - QNX Utils Stable (GA8.0.6) [com.qnx.qnx800.target.utils.qnx/0.6.0.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+  QNX® SDP 8.0 Utilities - System Stable (GA8.0.6) [com.qnx.qnx800.target.utils.system/0.2.1.06031T202610011839L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+
+  Tools - Licensing Components (Linux 64-bit) Stable (GA8.0.3) [com.qnx.qnx800.host.linux.x86_64.liblicense/0.0.1.00016T202507171532L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 OS Services - libregex Stable (GA8.0.3) [com.qnx.qnx800.target.base.libregex/1.0.0.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 OS Services - libstringsa64 Stable (GA8.0.3) [com.qnx.qnx800.target.base.libstringsa64/1.0.0.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Drivers - Flash Stable (GA8.0.3) [com.qnx.qnx800.target.drivers.flash/0.1.1.00023T202507101612L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Flash Filesystem Support Stable (GA8.0.3) [com.qnx.qnx800.target.fs.flash3/0.0.6.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Microkernel - System Logger Library Stable (GA8.0.3) [com.qnx.qnx800.target.microkernel.libslog2/0.2.2.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Microkernel - System Logger Library (Extras) Stable (GA8.0.3) [com.qnx.qnx800.target.microkernel.libslog2.extra/0.2.2.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Networking - DHCP Stable (GA8.0.3) [com.qnx.qnx800.target.net.dhcp/0.3.0.00017T202507311313L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Networking - mDNSResponder Stable (GA8.0.3) [com.qnx.qnx800.target.net.mdnsresponder/0.3.0.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Networking - if_up Stable (GA8.0.3) [com.qnx.qnx800.target.net.utils.if_up/0.3.0.00103T202507311314L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Networking - ifwatchd Stable (GA8.0.3) [com.qnx.qnx800.target.net.utils.ifwatchd/0.3.0.00103T202507311314L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+  QNX® SDP 8.0 Security - Trusted Computing Group (TCG) support Stable (GA8.0.3) [com.qnx.qnx800.target.security.tcg/0.3.0.00600T202507302003L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_rn.html
+
+  QNX® SDP 8.0 Utilities - Python 3.13 (Linux 64-bit) Stable (8.0 Build 13) [com.qnx.qnx800.host.linux.x86_64.python3/3.13.7.00013T202603200501L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_target_side_utilities.html
+  QNX® SDP 8.0 ICU Utilities Stable (8.0 Build 3082) [com.qnx.qnx800.target.base.text.icu/0.0.1.03082T202512161159L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_target_side_utilities.html
+  QNX® SDP 8.0 Utilities - Python 3.13 (QNX OS) Stable (8.0 Build 13) [com.qnx.qnx800.target.utils.python3/3.13.7.00013T202603200501L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_target_side_utilities.html
+
+  QNX® SDP 8.0 Tools - QCC Compiler Interfaces (Linux 64-bit) Stable (8.0 Build 121) [com.qnx.qnx800.host.linux.x86_64.qcc/8.0.0.00121T202510081309L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_host_tools.html
+
+  QNX® SDP 8.0 BSD tar -- libarchive Stable (3.8.8 Build 91) [com.qnx.qnx800.osr.bsdtar/3.8.8.00091T202607141410L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_osr.html
+
+  QNX® SDP 8.0 GNU Less Utility Stable (0.0.670 Build 40) [com.qnx.qnx800.osr.less/0.0.670.00040T202501111907L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_osr.html
+
+  QNX® SDP 8.0 SQLite Database Stable (8.0 Build 3082) [com.qnx.qnx800.osr.sqlite3/0.0.1.03082T202512161159L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_osr.html
+
+  QNX® SDP 8.0 OS Services - Expat library Stable (8.0 Build 382) [com.qnx.qnx800.target.base.libexpat/2.8.0.00382T202605041557L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.4_prod_release_notes/8.0.4_os_libraries.html
+  QNX® SDP 8.0 XML Document Support: libxml2 SDK 2.15.2 Stable (8.0 Build 14) [com.qnx.qnx800.target.base.libxml2/2.15.2.00014T202604201444L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.4_prod_release_notes/8.0.4_os_libraries.html
+
+  QNX® SDP 8.0 BSP - SPI Stable (8.0 Build 15) [com.qnx.qnx800.target.bsp.spi/0.1.2.00015T202501271455L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_device_drivers.html
+
+  QNX® SDP 8.0 Connectivity - Characters Stable (8.0 Build 61) [com.qnx.qnx800.target.connectivity.char/0.2.1.00061T202608121656L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_connectivity.html
+  QNX® SDP 8.0 Connectivity - Serial Stable (8.0 Build 52) [com.qnx.qnx800.target.connectivity.devc/0.2.1.00052T202606191407L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_connectivity.html
+  QNX® SDP 8.0 Connectivity - io-char Stable (8.0 Build 52) [com.qnx.qnx800.target.connectivity.io_char/0.3.0.00052T202606191407L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_connectivity.html
+
+  QNX® SDP 8.0 Drivers - libfdt Stable (GA8.0.1) [com.qnx.qnx800.target.drivers.libfdt/0.1.0.00392T202406181101L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_device_drivers.html
+
+  QNX® SDP 8.0 Networking - curl Stable (8.0 Build 446) [com.qnx.qnx800.target.net.curl/0.0.2.00446T202407261305L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_networking.html
+  QNX® SDP 8.0 Networking - iperf2 Stable (GA8.0.1) [com.qnx.qnx800.target.net.iperf2/0.0.2.00417T202407041502L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_networking.html
+  QNX® SDP 8.0 Networking - NTP Stable (GA8.0.1) [com.qnx.qnx800.target.net.ntp/0.0.2.00417T202407041502L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_networking.html
+  QNX® SDP 8.0 Networking - pcap Stable (GA8.0.1) [com.qnx.qnx800.target.net.pcap/0.0.2.00417T202407041502L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_networking.html
+
+  QNX® SDP 8.0 Networking - io-sock virtual clock drivers for Xilinx targets Stable (8.0 Build 18) [com.qnx.qnx800.target.net.devs.clk.xilinx/0.5.1.00018T202609151244L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_networking.html
+
+  QNX® SDP 8.0 Networking - OpenSSH Stable (8.0 Build 9) [com.qnx.qnx800.target.net.openSSH/0.5.1.00009T202608101640L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_networking.html#networking-9-openssh
+
+  QNX® SDP 8.0 Networking - tcpdump Stable (8.0 Build 2504) [com.qnx.qnx800.target.net.tcpdump/0.2.0.02504T202504081900L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_networking.html
+
+  QNX® SDP 8.0 OS services - OS Services Base Stable (8.0 Build 3063) [com.qnx.qnx800.target.os_services.base/1.0.0.03063T202511271306L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.3_prod_release_notes/8.0.3_os_libraries.html
+
+  QNX® SDP 8.0 OS Services - HID Stable (8.0 Build 19) [com.qnx.qnx800.target.os_services.hid/0.1.0.00019T202608101142L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_os_libraries.html
+
+  QNX® SDP 8.0 Device Input Stable (8.0 Build 7) [com.qnx.qnx800.target.screen.device_input/0.1.0.00007T202411230047L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_screen.html
+  QNX® SDP 8.0 Screen Documentation Stable (8.0 Build 117) [com.qnx.qnx800.target.screen.docs.plugins/4.0.1.00117T202501221715L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_screen.html
+  QNX® SDP 8.0 Video Capture Stable (8.0 Build 132) [com.qnx.qnx800.target.screen.video_capture/4.0.2.00132T202501161817L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_screen.html
+
+  QNX® SDP 8.0 Security - Crypto - OpenSSL 3 Qcrypto Plugin Stable (8.0 Build 2029) [com.qnx.qnx800.target.security.crypto.qcrypto.openssl3/0.0.2.02029T202501171702L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_security.html
+
+  QNX® SDP 8.0 USB - Base Stable (8.0 Build 70) [com.qnx.qnx800.target.usb.base/0.2.0.00070T202609111428L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.5_prod_release_notes/8.0.5_universal_serial_bus.html
+
+  QNX® SDP 8.0 Utilities - B Stable (8.0 Build 2077) [com.qnx.qnx800.target.utils.base.b/0.0.1.02077T202503111502L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_target_side_utilities.html
+
+  QNX® SDP 8.0 Utilities - K Stable (GA8.0.1) [com.qnx.qnx800.target.utils.base.k/0.0.1.00282T202404151301L]
+      Release Notes: https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.1_prod_release_notes/8.0.1_target_side_utilities.html
