@@ -52,7 +52,8 @@ Still open: no stall happened in either run, so recovery from the large post-sta
 | D4 | Forced off / on | PASS | Stop order BP → SpO2 → HR → engine; back to MONITORING in 0.15 s |
 | D2 | Tampered config (`hr_high` 120 → 200) | PASS | `CRC mismatch (stored 38BC3C90, computed FA064E6C)` → FAULT, nothing started; restored → ON |
 | B3 | Debounce | working | All alarms `confirmed by 3 samples`; no false alarms in 170 s |
-| B1 | Sensor crash | not run | command typed with a placeholder; rerun in v0.8.1 |
+| B1 | Sensor crash (`kill -9` HR, Run 7) | PASS | Restarted in **983 µs**; HR silent 129 ms because the dead process still held its slot → fixed in v0.8.2 |
+| C3 | Alarm-engine crash again (Run 7, v0.8.1) | PASS | Restarted in **787 µs**; with 10 ms reconnect all sensors back with no visible gap (HR n=199 next report) |
 
 With `-A` on by default, wake averaged **32–67 µs**, ipc 9–18 µs, 0–1 misses per 2 s across the run.
 
@@ -63,3 +64,4 @@ With `-A` on by default, wake averaged **32–67 µs**, ipc 9–18 µs, 0–1 mi
 - Run 4: `vitalguard-pinned-20261210-120337.log` (v0.7, `-c 1`).
 - Run 5: `vitalguard-adaptive-20261210-120718.log` (v0.7, `-A`).
 - Run 6: `vitalguard-power-20261210-123152.log` (v0.8).
+- Run 7: `vitalguard-crash-20261210-123846.log` (v0.8.1).

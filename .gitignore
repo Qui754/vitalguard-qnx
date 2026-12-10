@@ -3,3 +3,6 @@ build/
 hello
 # keep screenshots out until email addresses are blurred
 docs/screenshots/
+# run logs stay on the PC (C:\SecureData_WHITE_PC\DEV\QNX\results) until submission
+results/
+*.log

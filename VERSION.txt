@@ -1,0 +1,4 @@
+VitalGuard v0.8.2 – 2026-12-10 (JST)
+Snapshot of the source as built and tested. See CHANGELOG.md for what changed.
+Tested: Run 6 (power/config/watchdog), Run 7 (crash recovery) – see docs/TEST-RESULTS.md.
+Logs: C:\SecureData_WHITE_PC\DEV\QNX\results

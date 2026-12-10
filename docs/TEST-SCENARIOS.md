@@ -17,7 +17,7 @@ Status: ✅ done and tested · 🟡 partly · ⬜ to build.
 ## B. Sensor / signal faults (technical alarms)
 | ID | Scenario | Inject | Expected | Status |
 |---|---|---|---|---|
-| B1 | Sensor process dies | `slay vg_sensor` (one type) | Watchdog restarts it; `back online` | 🟡 built in v0.8, to test |
+| B1 | Sensor process dies | `kill -9` one sensor | Watchdog restarts it; `back online` | ✅ restarted in 983 µs (Run 7); slot release fix v0.8.2 to verify |
 | B2 | Electrode/lead off | sensor sends "lead-off" flag | `CHECK SENSOR` technical alarm, **not** a patient alarm | ⬜ |
 | B3 | Motion artifact (single spikes) | 1-sample outliers (e.g. HR 200 for 10 ms) | **No false alarm** (alarm needs N consecutive samples) | 🟡 debounce built in v0.8; spike injection ⬜ |
 | B4 | Implausible value | HR 300, SpO2 120 % | Rejected as sensor fault | ⬜ |

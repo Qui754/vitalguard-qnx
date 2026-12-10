@@ -39,7 +39,8 @@ typedef struct {
     int      seen;
     int      alarm;
     int      stale;
-    pid_t    owner;            /* process currently serving this sensor type */
+    pid_t    owner;            /* process currently serving this sensor type (0 = free) */
+    int      scoid;            /* its server connection id, to spot its disconnect */
     uint32_t lead_us;          /* sensor's adaptive timer lead (-A)          */
     int      oor_n, ok_n;      /* consecutive out-of-range / in-range samples */
     uint32_t period_us;
@@ -325,7 +326,15 @@ int main(int argc, char *argv[])
             case VG_PULSE_TICK:
                 on_tick(++tick);
                 break;
-            case _PULSE_CODE_DISCONNECT:       /* a sensor went away */
+            case _PULSE_CODE_DISCONNECT:       /* a client went away (exit, crash, kill) */
+                for (int i = 0; i < VG_NSENSORS; i++) {
+                    if (st[i].owner != 0 && st[i].scoid == m.pulse.scoid) {
+                        /* free the slot at once, so a restarted sensor is accepted immediately */
+                        vlog("[%7.2fs] --- %s sensor disconnected (pid %d), slot freed\n",
+                             secs_since_start(ClockCycles()), names[i], (int)st[i].owner);
+                        st[i].owner = 0;
+                    }
+                }
                 ConnectDetach(m.pulse.scoid);
                 break;
             default:
@@ -360,7 +369,7 @@ int main(int argc, char *argv[])
 
         /* One live sensor per type: a second one would interleave readings. */
         sensor_state_t *slot = &st[m.vital.sensor];
-        if (slot->seen && !slot->stale && slot->owner != info.pid) {
+        if (slot->owner != 0 && !slot->stale && slot->owner != info.pid) {
             MsgError(rcvid, EBUSY);
             continue;
         }
@@ -371,6 +380,7 @@ int main(int argc, char *argv[])
             }
             slot->owner = info.pid;
         }
+        slot->scoid = info.scoid;
 
         vg_reply_t reply;
         on_vital(&m.vital, now, &reply);

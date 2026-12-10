@@ -8,6 +8,14 @@ All dates are JST (UTC+9). Target: QNX SDP 8.0 (GA 8.0.6), x86_64 QEMU VM built 
 - Watchdog / restart of crashed processes (high-availability demo).
 - Live dashboard for the video; README results charts.
 
+## v0.8.2 – 2026-12-10 21:55
+- vg_alarm: frees a sensor's slot the moment its process dies (QNX `_PULSE_CODE_DISCONNECT`, matched by `scoid`), so a watchdog-restarted sensor is accepted at once (test B1: HR was silent 129 ms while the dead process still held the slot).
+- Saving to the PC disk is the primary home (GitHub is an extra copy):
+  - `make logs` – run logs from the target → `QNX\results` (logs are no longer committed; `results/` and `*.log` in .gitignore).
+  - `make snapshot` – source as it is now → `QNX\versions\<version>` (version from `VERSION.txt`).
+  - `make backup` – whole repo incl. git history → `QNX\backups\vitalguard-<date>.tar.gz`.
+  - `make save` – all three; run it at the end of every session.
+
 ## v0.8.1 – 2026-12-10 21:45
 - vg_sensor: reconnects to a restarted alarm engine every 10 ms (was 200 ms; HR was blind ~190 ms in test C3).
 - vg_supervisor: status query retries once after an engine restart; `make deploy` removes old binaries first (a running binary cannot be overwritten); config path buffer reduced (compiler warning).
