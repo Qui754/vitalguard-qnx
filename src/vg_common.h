@@ -34,7 +34,7 @@ typedef struct {
     int32_t  value;         /* reading in the sensor's unit                  */
     uint32_t period_us;     /* sampling period, used for stale detection     */
     uint32_t wake_late_us;  /* how late the sensor woke vs. its schedule     */
-    uint32_t reserved;
+    uint32_t lead_us;       /* how early the sensor arms its timer (-A)      */
     uint64_t t_sent;        /* ClockCycles() just before MsgSend             */
 } vg_vital_msg_t;
 
@@ -43,5 +43,24 @@ typedef struct {
     int32_t  status;
     uint32_t alarm_active;
 } vg_reply_t;
+
+/* ---- control plane (v0.8) ---- */
+#define VG_CTL_NAME      "vitalguard-ctl"  /* supervisor's name */
+#define VG_MSG_STATUS    (_IO_MAX + 2)     /* supervisor -> alarm engine */
+#define VG_MSG_CTL       (_IO_MAX + 3)     /* vg_ctl -> supervisor       */
+
+enum { VG_CMD_STATUS = 0, VG_CMD_ON = 1, VG_CMD_OFF = 2 };
+#define VG_CTL_FORCE 1u
+
+typedef struct { uint16_t type; uint16_t cmd; uint32_t flags; } vg_ctl_msg_t;
+typedef struct { int32_t status; uint32_t state; char text[480]; } vg_ctl_reply_t;
+
+typedef struct { uint16_t type; uint16_t zero; } vg_status_msg_t;
+typedef struct {
+    int32_t  status;
+    uint32_t alarm_mask;   /* bit n = sensor n in alarm   */
+    uint32_t stale_mask;   /* bit n = sensor n silent     */
+    uint32_t seen_mask;    /* bit n = sensor n has reported */
+} vg_status_reply_t;
 
 #endif /* VG_COMMON_H */

@@ -8,6 +8,29 @@ All dates are JST (UTC+9). Target: QNX SDP 8.0 (GA 8.0.6), x86_64 QEMU VM built 
 - Watchdog / restart of crashed processes (high-availability demo).
 - Live dashboard for the video; README results charts.
 
+## v0.8.1 – 2026-12-10 21:45
+- vg_sensor: reconnects to a restarted alarm engine every 10 ms (was 200 ms; HR was blind ~190 ms in test C3).
+- vg_supervisor: status query retries once after an engine restart; `make deploy` removes old binaries first (a running binary cannot be overwritten); config path buffer reduced (compiler warning).
+
+## v0.8 – 2026-12-10 21:20 – power, configuration and watchdog
+- **New `vg_supervisor`** (power manager, init and watchdog). States OFF → BOOTING → SELF-TEST → MONITORING → SHUTTING-DOWN, plus FAULT.
+  - Boot loads the **burned configuration** and verifies its **CRC-32**; a corrupted or unburned config → FAULT, nothing starts.
+  - Starts the alarm engine, waits for its name, starts the three sensors with their **front-end register settings** from the config, then a **self-test** (all sensors must report within 3 s).
+  - **Watchdog**: SIGCHLD → pulse → `waitpid` → `posix_spawn`; logs the restart time. Five fast crashes of one process → FAULT (no restart storm).
+  - **Safe power-off**: refused while a patient alarm is active unless forced; sensors stop first, alarm engine last.
+  - Factory burn: `vg_supervisor -w -c vitalguard.conf` writes the CRC (`make deploy` does it).
+- **New `vg_ctl`** (the power button): `vg_ctl on | off [-f] | status`.
+- **New `config/vitalguard.conf`**: device id, alarm limits, debounce, priorities, period, adaptive lead, sensor register settings.
+- vg_alarm: alarm limits from options (`-H -h -O -B -b`); **alarm debounce** `-n` (default 3 consecutive samples to start and to clear an alarm); `VG_MSG_STATUS` query for the supervisor.
+- vg_sensor: `-R` prints the front-end register settings at initialisation.
+- start.sh / stop.sh now power the device on and off through the supervisor.
+
+## v0.7 – 2026-12-10 21:10
+- vg_sensor `-c <cpu>`: pin the sensor to one CPU (`ThreadCtl(_NTO_TCTL_RUNMASK)`), to test whether the timer offset is per-CPU.
+- vg_sensor `-A`: **adaptive timer lead**. Each sample measures how late the timer fired (signed) and nudges a lead value (1/8 step, target 20 µs late, clamped to period − 1 ms); the timer is armed `lead` before the due time. Cancels a steady timer offset. Starvation samples (late > one period) are ignored.
+- Message field `reserved` → `lead_us`; the alarm report shows each sensor's lead.
+- start.sh: optional second argument passes options to all sensors (`./start.sh pinned "-c 1"`, `./start.sh adaptive "-A"`).
+
 ## v0.6 – 2026-12-09 20:10
 - vg_sensor: high-resolution timer is now re-armed as a **one-shot absolute timer for every sample** (was periodic), so each sample's due time is exact and the schedule re-aligns to the 10 ms grid after a hiccup.
 - scripts/start.sh: logs are named `/tmp/vitalguard-<tag>-YYYYMMDD-HHMMSS.log`, with a header (tag, start time, `uname -a`); `stop.sh` appends the stop time.

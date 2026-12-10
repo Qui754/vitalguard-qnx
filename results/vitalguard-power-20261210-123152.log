@@ -1,0 +1,484 @@
+# VitalGuard log   tag: power   started: Thu Dec 10 12:31:53 UTC 2026
+# QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[   0.00s] [supervisor] VitalGuard supervisor started, config ./vitalguard.conf
+[   0.00s] [supervisor] state OFF -> BOOTING
+[   0.00s] [supervisor] config OK: device VG-0001, 15 settings, CRC verified
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+[   0.05s] [supervisor] alarm engine up (pid 1482773)
+[   0.05s] [supervisor] HR sensor started (pid 1482774), registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: front-end initialised, registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[   0.05s] [supervisor] SpO2 sensor started (pid 1482775), registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+[   0.06s] [supervisor] BP sensor started (pid 1482776), registers [PAT:calib_sys=120,calib_dia=80]
+[   0.06s] [supervisor] state BOOTING -> SELF-TEST
+vg_sensor SpO2: front-end initialised, registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor SpO2: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+vg_sensor BP: front-end initialised, registers [PAT:calib_sys=120,calib_dia=80]
+vg_sensor BP: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[   0.16s] [supervisor] SELF-TEST PASSED: HR, SpO2 and BP reporting
+[   0.16s] [supervisor] state SELF-TEST -> MONITORING
+[   0.16s] [supervisor] ON: monitoring (device VG-0001)
+[   2.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=194  wake   58/  970  ipc  14/  42  e2e max   997 us  miss 0 (tot 0)  alarms 0  lead 412
+  SpO2    ok   98 %    n=194  wake   53/  524  ipc  13/ 114  e2e max   594 us  miss 0 (tot 0)  alarms 0  lead 295
+  BP      ok  120 mmHg n=194  wake   40/  282  ipc  13/ 115  e2e max   284 us  miss 0 (tot 0)  alarms 0  lead 197
+[   4.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   64/  751  ipc  16/  72  e2e max   771 us  miss 0 (tot 0)  alarms 0  lead 286
+  SpO2    ok   97 %    n=200  wake   56/  532  ipc  13/ 167  e2e max   547 us  miss 0 (tot 0)  alarms 0  lead 175
+  BP      ok  123 mmHg n=200  wake   37/  347  ipc  12/ 109  e2e max   361 us  miss 0 (tot 0)  alarms 0  lead 171
+[   5.08s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 747 us after the last)
+[   6.00s] ---- report (deadline 1000 us) ----
+  HR      ok   73 bpm  n=200  wake   52/  533  ipc  16/ 117  e2e max   560 us  miss 0 (tot 0)  alarms 0  lead 250
+  SpO2 ALARM   86 %    n=200  wake   58/  726  ipc  16/ 190  e2e max   747 us  miss 0 (tot 0)  alarms 1  lead 188
+  BP      ok  124 mmHg n=200  wake   38/  488  ipc  15/ 134  e2e max   622 us  miss 0 (tot 0)  alarms 0  lead 164
+[   7.08s] --- clear  SpO2 =   97 %
+[   8.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   58/  597  ipc  14/  41  e2e max   623 us  miss 0 (tot 0)  alarms 0  lead 287
+  SpO2    ok   97 %    n=200  wake   47/  675  ipc  14/ 174  e2e max   695 us  miss 0 (tot 0)  alarms 1  lead 181
+  BP      ok  125 mmHg n=200  wake   36/  429  ipc  14/ 116  e2e max   443 us  miss 0 (tot 0)  alarms 0  lead 156
+[  10.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   55/  685  ipc  15/  77  e2e max   708 us  miss 0 (tot 0)  alarms 0  lead 499
+  SpO2    ok   96 %    n=200  wake   50/  655  ipc  13/ 148  e2e max   669 us  miss 0 (tot 0)  alarms 1  lead 429
+  BP      ok  122 mmHg n=200  wake   39/  509  ipc  13/ 160  e2e max   525 us  miss 0 (tot 0)  alarms 0  lead 233
+[  10.08s] *** ALARM  BP   =  190 mmHg  (confirmed by 3 samples, 303 us after the last)
+[  12.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   52/  517  ipc  16/  43  e2e max   534 us  miss 0 (tot 0)  alarms 0  lead 261
+  SpO2    ok   97 %    n=200  wake   48/  547  ipc  16/ 184  e2e max   681 us  miss 0 (tot 0)  alarms 1  lead 179
+  BP   ALARM  191 mmHg n=200  wake   38/  629  ipc  13/ 117  e2e max   644 us  miss 0 (tot 0)  alarms 1  lead 157
+[  12.08s] --- clear  BP   =  119 mmHg
+[  14.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   51/  863  ipc  16/  89  e2e max   890 us  miss 0 (tot 0)  alarms 0  lead 229
+  SpO2    ok   98 %    n=200  wake   42/  558  ipc  14/ 114  e2e max   670 us  miss 0 (tot 0)  alarms 1  lead 148
+  BP      ok  115 mmHg n=200  wake   35/  278  ipc  13/ 131  e2e max   335 us  miss 0 (tot 0)  alarms 1  lead 154
+[  15.08s] *** ALARM  HR   =  137 bpm   (confirmed by 3 samples, 9 us after the last)
+[  16.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  135 bpm  n=200  wake   56/  690  ipc  15/  43  e2e max   718 us  miss 0 (tot 0)  alarms 1  lead 389
+  SpO2    ok   97 %    n=200  wake   57/  771  ipc  14/ 113  e2e max   884 us  miss 0 (tot 0)  alarms 1  lead 302
+  BP      ok  113 mmHg n=200  wake   42/  494  ipc  12/ 129  e2e max   623 us  miss 0 (tot 0)  alarms 1  lead 196
+[  17.08s] --- clear  HR   =   78 bpm
+[  18.00s] ---- report (deadline 1000 us) ----
+  HR      ok   74 bpm  n=200  wake   37/  343  ipc  17/ 163  e2e max   384 us  miss 0 (tot 0)  alarms 1  lead 271
+  SpO2    ok   97 %    n=200  wake   35/  273  ipc  14/ 320  e2e max   379 us  miss 0 (tot 0)  alarms 1  lead 189
+  BP      ok  114 mmHg n=200  wake   35/  246  ipc  12/ 104  e2e max   261 us  miss 0 (tot 0)  alarms 1  lead 152
+[  20.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   42/  684  ipc  15/  71  e2e max   705 us  miss 0 (tot 0)  alarms 1  lead 289
+  SpO2    ok   97 %    n=200  wake   40/  557  ipc  12/ 104  e2e max   578 us  miss 0 (tot 0)  alarms 1  lead 201
+  BP      ok  116 mmHg n=200  wake   36/  315  ipc  11/  19  e2e max   317 us  miss 0 (tot 0)  alarms 1  lead 171
+[  22.00s] ---- report (deadline 1000 us) ----
+  HR      ok   65 bpm  n=200  wake   50/  539  ipc  15/  79  e2e max   567 us  miss 0 (tot 0)  alarms 1  lead 250
+  SpO2    ok   97 %    n=200  wake   43/  650  ipc  13/ 170  e2e max   671 us  miss 0 (tot 0)  alarms 1  lead 143
+  BP      ok  120 mmHg n=200  wake   36/  409  ipc  15/ 345  e2e max   520 us  miss 0 (tot 0)  alarms 1  lead 162
+[  24.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   59/  655  ipc  16/  64  e2e max   675 us  miss 0 (tot 0)  alarms 1  lead 236
+  SpO2    ok   98 %    n=200  wake   55/  525  ipc  14/ 201  e2e max   546 us  miss 0 (tot 0)  alarms 1  lead 189
+  BP      ok  123 mmHg n=200  wake   35/  323  ipc  12/  66  e2e max   344 us  miss 0 (tot 0)  alarms 1  lead 163
+[  25.08s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 52 us after the last)
+[  26.00s] ---- report (deadline 1000 us) ----
+  HR      ok   75 bpm  n=200  wake   51/  540  ipc  14/  43  e2e max   567 us  miss 0 (tot 0)  alarms 1  lead 376
+  SpO2 ALARM   86 %    n=200  wake   51/  603  ipc  14/ 246  e2e max   612 us  miss 0 (tot 0)  alarms 2  lead 304
+  BP      ok  128 mmHg n=200  wake   38/  272  ipc  12/ 128  e2e max   288 us  miss 0 (tot 0)  alarms 1  lead 209
+[  27.08s] --- clear  SpO2 =   97 %
+[  28.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   47/  728  ipc  16/ 174  e2e max   749 us  miss 0 (tot 0)  alarms 1  lead 366
+  SpO2    ok   97 %    n=200  wake   36/  332  ipc  13/ 253  e2e max   380 us  miss 0 (tot 0)  alarms 2  lead 198
+  BP      ok  122 mmHg n=200  wake   33/  205  ipc  12/ 105  e2e max   220 us  miss 0 (tot 0)  alarms 1  lead 183
+[  30.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   33/  577  ipc  15/  84  e2e max   611 us  miss 0 (tot 0)  alarms 1  lead 221
+  SpO2    ok   97 %    n=200  wake   36/  560  ipc  13/ 118  e2e max   581 us  miss 0 (tot 0)  alarms 2  lead 149
+  BP      ok  122 mmHg n=200  wake   32/  311  ipc  12/  40  e2e max   312 us  miss 0 (tot 0)  alarms 1  lead 156
+[  30.08s] *** ALARM  BP   =  190 mmHg  (confirmed by 3 samples, 45 us after the last)
+[  32.00s] ---- report (deadline 1000 us) ----
+  HR      ok   70 bpm  n=200  wake   46/  515  ipc  16/ 200  e2e max   541 us  miss 0 (tot 0)  alarms 1  lead 234
+  SpO2    ok   96 %    n=200  wake   49/  510  ipc  14/ 108  e2e max   531 us  miss 0 (tot 0)  alarms 2  lead 197
+  BP   ALARM  193 mmHg n=200  wake   40/  344  ipc  13/ 152  e2e max   360 us  miss 0 (tot 0)  alarms 2  lead 177
+[  32.08s] --- clear  BP   =  118 mmHg
+[  34.00s] ---- report (deadline 1000 us) ----
+  HR      ok   65 bpm  n=200  wake   42/  697  ipc  16/ 126  e2e max   724 us  miss 0 (tot 0)  alarms 1  lead 201
+  SpO2    ok   98 %    n=200  wake   43/  599  ipc  13/ 206  e2e max   620 us  miss 0 (tot 0)  alarms 2  lead 146
+  BP      ok  118 mmHg n=200  wake   39/  381  ipc  12/ 114  e2e max   385 us  miss 0 (tot 0)  alarms 2  lead 171
+[  35.08s] *** ALARM  HR   =  135 bpm   (confirmed by 3 samples, 12 us after the last)
+[  36.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  133 bpm  n=200  wake   45/  464  ipc  16/ 100  e2e max   482 us  miss 0 (tot 0)  alarms 2  lead 438
+  SpO2    ok   96 %    n=200  wake   43/  477  ipc  13/ 164  e2e max   514 us  miss 0 (tot 0)  alarms 2  lead 301
+  BP      ok  117 mmHg n=200  wake   36/  269  ipc  12/  79  e2e max   283 us  miss 0 (tot 0)  alarms 2  lead 233
+[  37.08s] --- clear  HR   =   69 bpm
+[  38.00s] ---- report (deadline 1000 us) ----
+  HR      ok   74 bpm  n=200  wake   62/  674  ipc  16/ 102  e2e max   694 us  miss 0 (tot 0)  alarms 2  lead 287
+  SpO2    ok   98 %    n=200  wake   49/  508  ipc  14/ 225  e2e max   557 us  miss 0 (tot 0)  alarms 2  lead 151
+  BP      ok  117 mmHg n=200  wake   35/  665  ipc  14/ 144  e2e max   686 us  miss 0 (tot 0)  alarms 2  lead 161
+[  40.00s] ---- report (deadline 1000 us) ----
+  HR      ok   79 bpm  n=200  wake   48/  579  ipc  15/ 118  e2e max   594 us  miss 0 (tot 0)  alarms 2  lead 347
+  SpO2    ok   97 %    n=200  wake   46/  523  ipc  13/ 106  e2e max   538 us  miss 0 (tot 0)  alarms 2  lead 315
+  BP      ok  119 mmHg n=200  wake   39/  296  ipc  13/ 142  e2e max   311 us  miss 0 (tot 0)  alarms 2  lead 166
+[  42.00s] ---- report (deadline 1000 us) ----
+  HR      ok   79 bpm  n=200  wake   54/  579  ipc  15/ 102  e2e max   600 us  miss 0 (tot 0)  alarms 2  lead 369
+  SpO2    ok   97 %    n=200  wake   52/  548  ipc  14/ 192  e2e max   573 us  miss 0 (tot 0)  alarms 2  lead 237
+  BP      ok  119 mmHg n=200  wake   46/  634  ipc  12/ 115  e2e max   703 us  miss 0 (tot 0)  alarms 2  lead 292
+[  44.00s] ---- report (deadline 1000 us) ----
+  HR      ok   72 bpm  n=200  wake   51/  675  ipc  15/  58  e2e max   690 us  miss 0 (tot 0)  alarms 2  lead 538
+  SpO2    ok   97 %    n=200  wake   52/  762  ipc  14/ 145  e2e max   763 us  miss 0 (tot 0)  alarms 2  lead 446
+  BP      ok  123 mmHg n=200  wake   44/  469  ipc  14/ 162  e2e max   482 us  miss 0 (tot 0)  alarms 2  lead 242
+[  45.08s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 101 us after the last)
+[  46.00s] ---- report (deadline 1000 us) ----
+  HR      ok   66 bpm  n=200  wake   35/  334  ipc  14/  52  e2e max   348 us  miss 0 (tot 0)  alarms 2  lead 311
+  SpO2 ALARM   86 %    n=200  wake   37/  492  ipc  14/ 253  e2e max   507 us  miss 0 (tot 0)  alarms 3  lead 177
+  BP      ok  123 mmHg n=200  wake   39/  203  ipc  13/ 212  e2e max   217 us  miss 0 (tot 0)  alarms 2  lead 245
+[  47.08s] --- clear  SpO2 =   96 %
+[  48.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   58/  539  ipc  16/  78  e2e max   560 us  miss 0 (tot 0)  alarms 2  lead 238
+  SpO2    ok   97 %    n=200  wake   56/  619  ipc  16/ 287  e2e max   787 us  miss 0 (tot 0)  alarms 3  lead 175
+  BP      ok  127 mmHg n=200  wake   40/  345  ipc  15/ 157  e2e max   495 us  miss 0 (tot 0)  alarms 2  lead 218
+[  50.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   39/  478  ipc  15/ 110  e2e max   493 us  miss 0 (tot 0)  alarms 2  lead 238
+  SpO2    ok   98 %    n=200  wake   37/  231  ipc  16/ 202  e2e max   280 us  miss 0 (tot 0)  alarms 3  lead 222
+  BP      ok  124 mmHg n=200  wake   32/  245  ipc  12/  90  e2e max   259 us  miss 0 (tot 0)  alarms 2  lead 181
+[  50.08s] *** ALARM  BP   =  192 mmHg  (confirmed by 3 samples, 131 us after the last)
+[  52.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   36/  342  ipc  15/  45  e2e max   357 us  miss 0 (tot 0)  alarms 2  lead 268
+  SpO2    ok   97 %    n=200  wake   39/  560  ipc  13/ 254  e2e max   566 us  miss 0 (tot 0)  alarms 3  lead 232
+  BP   ALARM  193 mmHg n=200  wake   38/  429  ipc  12/  26  e2e max   443 us  miss 0 (tot 0)  alarms 3  lead 203
+[  52.08s] --- clear  BP   =  123 mmHg
+[  54.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   41/  691  ipc  15/  97  e2e max   712 us  miss 0 (tot 0)  alarms 2  lead 226
+  SpO2    ok   97 %    n=200  wake   49/ 1082  ipc  14/ 149  e2e max  1231 us  miss 1 (tot 1)  alarms 3  lead 168
+  BP      ok  119 mmHg n=200  wake   38/  809  ipc  13/ 138  e2e max   939 us  miss 0 (tot 0)  alarms 3  lead 151
+[  55.08s] *** ALARM  HR   =  136 bpm   (confirmed by 3 samples, 13 us after the last)
+[  56.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  135 bpm  n=200  wake   47/  472  ipc  15/  60  e2e max   493 us  miss 0 (tot 0)  alarms 3  lead 242
+  SpO2    ok   97 %    n=200  wake   43/  465  ipc  13/ 233  e2e max   479 us  miss 0 (tot 1)  alarms 3  lead 166
+  BP      ok  118 mmHg n=200  wake   36/  333  ipc  13/ 127  e2e max   347 us  miss 0 (tot 0)  alarms 3  lead 169
+[  57.08s] --- clear  HR   =   72 bpm
+[  58.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   58/  916  ipc  15/  47  e2e max   943 us  miss 0 (tot 0)  alarms 3  lead 327
+  SpO2    ok   97 %    n=200  wake   52/  611  ipc  14/ 136  e2e max   632 us  miss 0 (tot 1)  alarms 3  lead 225
+  BP      ok  115 mmHg n=200  wake   39/  370  ipc  12/ 107  e2e max   372 us  miss 0 (tot 0)  alarms 3  lead 190
+[  60.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   40/  486  ipc  15/  55  e2e max   503 us  miss 0 (tot 0)  alarms 3  lead 248
+  SpO2    ok   98 %    n=200  wake   44/  633  ipc  14/ 239  e2e max   652 us  miss 0 (tot 1)  alarms 3  lead 299
+  BP      ok  116 mmHg n=200  wake   37/  358  ipc  13/ 109  e2e max   447 us  miss 0 (tot 0)  alarms 3  lead 227
+[  61.22s] [supervisor] WATCHDOG: alarm engine (pid 1482773) killed by signal 15
+[  61.22s] [supervisor] WATCHDOG: alarm engine restarted as pid 1527810 in 527 us (restart #1)
+vg_sensor HR: lost alarm engine (Bad file descriptor), reconnecting
+vg_sensor: waiting for alarm engine...
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+vg_sensor SpO2: lost alarm vegn_gseinnsoe r( Bad file descriptorBP):, r ecolnonset catinlgarm 
+engine (Bad file descriptor), reconnecting
+[   2.00s] ---- report (deadline 1000 us) ----
+  HR      ok   74 bpm  n=181  wake 1114/190887  ipc  14/  41  e2e max 190896 us  miss 1 (tot 1)  alarms 0  lead 238
+  SpO2    ok   97 %    n=199  wake   46/  666  ipc  15/ 179  e2e max   670 us  miss 0 (tot 0)  alarms 0  lead 179
+  BP      ok  119 mmHg n=199  wake   38/  406  ipc  12/ 118  e2e max   407 us  miss 0 (tot 0)  alarms 0  lead 173
+[   3.86s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 7 us after the last)
+[   4.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   46/  538  ipc  15/  85  e2e max   596 us  miss 0 (tot 1)  alarms 0  lead 184
+  SpO2 ALARM   86 %    n=200  wake   39/  401  ipc  12/  37  e2e max   419 us  miss 0 (tot 0)  alarms 1  lead 184
+  BP      ok  124 mmHg n=200  wake   35/  308  ipc  12/  42  e2e max   322 us  miss 0 (tot 0)  alarms 0  lead 141
+[   5.86s] --- clear  SpO2 =   97 %
+[   6.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   43/  463  ipc  15/  67  e2e max   491 us  miss 0 (tot 1)  alarms 0  lead 212
+  SpO2    ok   96 %    n=200  wake   44/  698  ipc  13/ 219  e2e max   711 us  miss 0 (tot 0)  alarms 1  lead 159
+  BP      ok  127 mmHg n=200  wake   38/  402  ipc  14/ 109  e2e max   419 us  miss 0 (tot 0)  alarms 0  lead 172
+[   8.00s] ---- report (deadline 1000 us) ----
+  HR      ok   73 bpm  n=200  wake   46/  436  ipc  15/  41  e2e max   449 us  miss 0 (tot 1)  alarms 0  lead 248
+  SpO2    ok   97 %    n=200  wake   48/  617  ipc  14/ 185  e2e max   637 us  miss 0 (tot 0)  alarms 1  lead 211
+  BP      ok  122 mmHg n=200  wake   38/  374  ipc  12/  30  e2e max   375 us  miss 0 (tot 0)  alarms 0  lead 213
+[   8.86s] *** ALARM  BP   =  190 mmHg  (confirmed by 3 samples, 14 us after the last)
+[  10.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   53/  530  ipc  16/  55  e2e max   555 us  miss 0 (tot 1)  alarms 0  lead 181
+  SpO2    ok   97 %    n=200  wake   53/  756  ipc  13/ 145  e2e max   901 us  miss 0 (tot 0)  alarms 1  lead 153
+  BP   ALARM  192 mmHg n=200  wake   36/  480  ipc  12/ 163  e2e max   643 us  miss 0 (tot 0)  alarms 1  lead 155
+[  10.86s] --- clear  BP   =  122 mmHg
+[  12.00s] ---- report (deadline 1000 us) ----
+  HR      ok   64 bpm  n=200  wake   44/  763  ipc  15/  95  e2e max   781 us  miss 0 (tot 1)  alarms 0  lead 269
+  SpO2    ok   98 %    n=200  wake   39/  271  ipc  15/ 210  e2e max   321 us  miss 0 (tot 0)  alarms 1  lead 209
+  BP      ok  121 mmHg n=200  wake   41/  220  ipc  11/  24  e2e max   226 us  miss 0 (tot 0)  alarms 1  lead 267
+[  14.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   42/  741  ipc  16/ 142  e2e max   765 us  miss 0 (tot 1)  alarms 0  lead 261
+  SpO2    ok   97 %    n=201  wake   38/  592  ipc  14/ 234  e2e max   624 us  miss 0 (tot 0)  alarms 1  lead 181
+  BP      ok  116 mmHg n=200  wake   36/  229  ipc  13/ 127  e2e max   353 us  miss 0 (tot 0)  alarms 1  lead 147
+[  14.05s] *** ALARM  HR   =  136 bpm   (confirmed by 3 samples, 296 us after the last)
+[  16.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  137 bpm  n=200  wake   36/  525  ipc  15/  58  e2e max   550 us  miss 0 (tot 1)  alarms 1  lead 247
+  SpO2    ok   97 %    n=199  wake   44/  454  ipc  13/ 170  e2e max   474 us  miss 0 (tot 0)  alarms 1  lead 239
+  BP      ok  114 mmHg n=200  wake   36/  446  ipc  12/  78  e2e max   463 us  miss 0 (tot 0)  alarms 1  lead 186
+[  16.05s] --- clear  HR   =   77 bpm
+[  18.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   60/  895  ipc  16/ 136  e2e max   919 us  miss 0 (tot 1)  alarms 1  lead 237
+  SpO2    ok   97 %    n=200  wake   51/  652  ipc  15/ 205  e2e max   785 us  miss 0 (tot 0)  alarms 1  lead 146
+  BP      ok  115 mmHg n=200  wake   41/  666  ipc  13/ 139  e2e max   682 us  miss 0 (tot 0)  alarms 1  lead 160
+[  20.00s] ---- report (deadline 1000 us) ----
+  HR      ok   75 bpm  n=200  wake   47/  736  ipc  15/  58  e2e max   762 us  miss 0 (tot 1)  alarms 1  lead 263
+  SpO2    ok   97 %    n=200  wake   44/  604  ipc  14/ 105  e2e max   628 us  miss 0 (tot 0)  alarms 1  lead 216
+  BP      ok  119 mmHg n=200  wake   36/  557  ipc  13/  96  e2e max   571 us  miss 0 (tot 0)  alarms 1  lead 186
+[  22.00s] ---- report (deadline 1000 us) ----
+  HR      ok   70 bpm  n=200  wake   46/  706  ipc  15/  63  e2e max   730 us  miss 0 (tot 1)  alarms 1  lead 223
+  SpO2    ok   97 %    n=200  wake   46/  622  ipc  16/ 161  e2e max   783 us  miss 0 (tot 0)  alarms 1  lead 228
+  BP      ok  121 mmHg n=200  wake   39/  422  ipc  15/ 182  e2e max   547 us  miss 0 (tot 0)  alarms 1  lead 205
+[  23.86s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 8 us after the last)
+[  24.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   46/  535  ipc  15/  92  e2e max   560 us  miss 0 (tot 1)  alarms 1  lead 242
+  SpO2 ALARM   86 %    n=200  wake   41/  479  ipc  13/  77  e2e max   506 us  miss 0 (tot 0)  alarms 2  lead 194
+  BP      ok  122 mmHg n=200  wake   37/  334  ipc  13/ 124  e2e max   351 us  miss 0 (tot 0)  alarms 1  lead 156
+[  25.86s] --- clear  SpO2 =   98 %
+[  26.00s] ---- report (deadline 1000 us) ----
+  HR      ok   70 bpm  n=200  wake   48/  643  ipc  16/  82  e2e max   668 us  miss 0 (tot 1)  alarms 1  lead 245
+  SpO2    ok   97 %    n=200  wake   56/  661  ipc  13/ 121  e2e max   686 us  miss 0 (tot 0)  alarms 2  lead 220
+  BP      ok  123 mmHg n=200  wake   40/  427  ipc  13/ 123  e2e max   429 us  miss 0 (tot 0)  alarms 1  lead 206
+[  28.00s] ---- report (deadline 1000 us) ----
+  HR      ok   75 bpm  n=200  wake   67/  574  ipc  16/ 109  e2e max   598 us  miss 0 (tot 1)  alarms 1  lead 599
+  SpO2    ok   98 %    n=200  wake   69/  625  ipc  15/ 214  e2e max   644 us  miss 0 (tot 0)  alarms 2  lead 493
+  BP      ok  128 mmHg n=201  wake   46/  615  ipc  14/ 243  e2e max   630 us  miss 0 (tot 0)  alarms 1  lead 264
+[  28.86s] *** ALARM  BP   =  193 mmHg  (confirmed by 3 samples, 77 us after the last)
+[  30.00s] ---- report (deadline 1000 us) ----
+  HR      ok   79 bpm  n=200  wake   37/  533  ipc  14/  45  e2e max   547 us  miss 0 (tot 1)  alarms 1  lead 320
+  SpO2    ok   96 %    n=200  wake   38/  560  ipc  14/ 375  e2e max   935 us  miss 0 (tot 0)  alarms 2  lead 195
+  BP   ALARM  193 mmHg n=199  wake   36/  474  ipc  11/  21  e2e max   487 us  miss 0 (tot 0)  alarms 2  lead 185
+[  30.86s] --- clear  BP   =  124 mmHg
+[  32.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   41/  630  ipc  15/ 101  e2e max   644 us  miss 0 (tot 1)  alarms 1  lead 205
+  SpO2    ok   97 %    n=200  wake   43/  578  ipc  13/ 176  e2e max   592 us  miss 0 (tot 0)  alarms 2  lead 160
+  BP      ok  122 mmHg n=200  wake   40/  358  ipc  12/ 117  e2e max   372 us  miss 0 (tot 0)  alarms 2  lead 169
+[  34.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   42/  719  ipc  15/  46  e2e max   733 us  miss 0 (tot 1)  alarms 1  lead 231
+  SpO2    ok   96 %    n=200  wake   41/  569  ipc  12/ 129  e2e max   589 us  miss 0 (tot 0)  alarms 2  lead 180
+  BP      ok  116 mmHg n=200  wake   37/  326  ipc  13/ 139  e2e max   327 us  miss 0 (tot 0)  alarms 2  lead 158
+[  34.05s] *** ALARM  HR   =  137 bpm   (confirmed by 3 samples, 32 us after the last)
+[  36.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  136 bpm  n=200  wake   61/  829  ipc  15/  43  e2e max   854 us  miss 0 (tot 1)  alarms 2  lead 257
+  SpO2    ok   96 %    n=200  wake   51/  622  ipc  15/ 197  e2e max   645 us  miss 0 (tot 0)  alarms 2  lead 221
+  BP      ok  115 mmHg n=200  wake   39/  629  ipc  13/ 142  e2e max   644 us  miss 0 (tot 0)  alarms 2  lead 183
+[  36.05s] --- clear  HR   =   64 bpm
+[  38.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   46/  693  ipc  14/  43  e2e max   717 us  miss 0 (tot 1)  alarms 2  lead 235
+  SpO2    ok   96 %    n=200  wake   46/  574  ipc  17/ 509  e2e max   590 us  miss 0 (tot 0)  alarms 2  lead 185
+  BP      ok  118 mmHg n=200  wake   39/  331  ipc  13/ 126  e2e max   345 us  miss 0 (tot 0)  alarms 2  lead 185
+[  40.00s] ---- report (deadline 1000 us) ----
+  HR      ok   72 bpm  n=200  wake   55/  836  ipc  16/ 132  e2e max   850 us  miss 0 (tot 1)  alarms 2  lead 218
+  SpO2    ok   97 %    n=200  wake   44/  534  ipc  14/ 192  e2e max   555 us  miss 0 (tot 0)  alarms 2  lead 149
+  BP      ok  117 mmHg n=200  wake   36/  410  ipc  13/ 114  e2e max   424 us  miss 0 (tot 0)  alarms 2  lead 141
+[  42.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   66/  694  ipc  15/  42  e2e max   718 us  miss 0 (tot 1)  alarms 2  lead 246
+  SpO2    ok   97 %    n=200  wake   50/  508  ipc  18/ 230  e2e max   526 us  miss 0 (tot 0)  alarms 2  lead 170
+  BP      ok  117 mmHg n=200  wake   35/  413  ipc  14/ 113  e2e max   428 us  miss 0 (tot 0)  alarms 2  lead 140
+[  43.86s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 8 us after the last)
+[ 105.09s] [supervisor] power-off REFUSED: patient alarm active (mask 2)
+[ 105.09s] [supervisor] command OFF -> REFUSED: a patient alarm is active. Attend to the patient, or use 'vg_ctl off -f'.
+[  44.00s] ---- report (deadline 1000 us) ----
+  HR      ok   75 bpm  n=200  wake   49/  433  ipc  14/  35  e2e max   453 us  miss 0 (tot 1)  alarms 2  lead 309
+  SpO2 ALARM   86 %    n=201  wake   51/  517  ipc  12/ 120  e2e max   567 us  miss 0 (tot 0)  alarms 3  lead 178
+  BP      ok  120 mmHg n=200  wake   49/  257  ipc  11/ 116  e2e max   310 us  miss 0 (tot 0)  alarms 2  lead 247
+[  45.86s] --- clear  SpO2 =   97 %
+[  46.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   40/  462  ipc  14/  44  e2e max   486 us  miss 0 (tot 1)  alarms 2  lead 276
+  SpO2    ok   97 %    n=199  wake   51/  909  ipc  13/ 244  e2e max   910 us  miss 0 (tot 0)  alarms 3  lead 180
+  BP      ok  124 mmHg n=200  wake   44/  279  ipc  11/  42  e2e max   293 us  miss 0 (tot 0)  alarms 2  lead 252
+[  48.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   44/  495  ipc  15/ 154  e2e max   519 us  miss 0 (tot 1)  alarms 2  lead 339
+  SpO2    ok   97 %    n=200  wake   46/  643  ipc  13/ 167  e2e max   657 us  miss 0 (tot 0)  alarms 3  lead 198
+  BP      ok  127 mmHg n=200  wake   44/  482  ipc  12/ 109  e2e max   505 us  miss 0 (tot 0)  alarms 2  lead 170
+[  48.86s] *** ALARM  BP   =  193 mmHg  (confirmed by 3 samples, 32 us after the last)
+[  50.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   58/  989  ipc  15/  49  e2e max  1014 us  miss 1 (tot 2)  alarms 2  lead 215
+  SpO2    ok   97 %    n=200  wake   58/  799  ipc  15/ 264  e2e max   820 us  miss 0 (tot 0)  alarms 3  lead 165
+  BP   ALARM  190 mmHg n=200  wake   39/  528  ipc  13/ 141  e2e max   635 us  miss 0 (tot 0)  alarms 3  lead 162
+[  50.86s] --- clear  BP   =  124 mmHg
+[  52.00s] ---- report (deadline 1000 us) ----
+  HR      ok   72 bpm  n=200  wake   63/  679  ipc  16/  80  e2e max   698 us  miss 0 (tot 2)  alarms 2  lead 270
+  SpO2    ok   97 %    n=200  wake   62/  650  ipc  15/ 198  e2e max   674 us  miss 0 (tot 0)  alarms 3  lead 197
+  BP      ok  125 mmHg n=200  wake   37/  392  ipc  14/ 111  e2e max   500 us  miss 0 (tot 0)  alarms 3  lead 141
+[  54.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   52/  721  ipc  15/  59  e2e max   741 us  miss 0 (tot 2)  alarms 2  lead 205
+  SpO2    ok   98 %    n=200  wake   47/  597  ipc  13/ 168  e2e max   633 us  miss 0 (tot 0)  alarms 3  lead 174
+  BP      ok  121 mmHg n=200  wake   36/  354  ipc  13/ 144  e2e max   355 us  miss 0 (tot 0)  alarms 3  lead 155
+[  54.05s] *** ALARM  HR   =  134 bpm   (confirmed by 3 samples, 67 us after the last)
+[  56.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  135 bpm  n=200  wake   46/  705  ipc  16/ 116  e2e max   724 us  miss 0 (tot 2)  alarms 3  lead 402
+  SpO2    ok   97 %    n=200  wake   43/  438  ipc  15/ 315  e2e max   600 us  miss 0 (tot 0)  alarms 3  lead 275
+  BP      ok  115 mmHg n=200  wake   37/  287  ipc  12/ 143  e2e max   305 us  miss 0 (tot 0)  alarms 3  lead 205
+[  56.05s] --- clear  HR   =   78 bpm
+[  58.00s] ---- report (deadline 1000 us) ----
+  HR      ok   72 bpm  n=200  wake   44/  548  ipc  15/ 117  e2e max   569 us  miss 0 (tot 2)  alarms 3  lead 268
+  SpO2    ok   97 %    n=200  wake   49/  583  ipc  14/ 140  e2e max   718 us  miss 0 (tot 0)  alarms 3  lead 160
+  BP      ok  112 mmHg n=200  wake   35/  307  ipc  15/ 158  e2e max   461 us  miss 0 (tot 0)  alarms 3  lead 157
+[  60.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   51/  780  ipc  15/  64  e2e max   800 us  miss 0 (tot 2)  alarms 3  lead 236
+  SpO2    ok   97 %    n=200  wake   52/  781  ipc  13/ 176  e2e max   816 us  miss 0 (tot 0)  alarms 3  lead 179
+  BP      ok  117 mmHg n=200  wake   40/  525  ipc  13/ 153  e2e max   560 us  miss 0 (tot 0)  alarms 3  lead 167
+[  62.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   51/  838  ipc  15/  28  e2e max   863 us  miss 0 (tot 2)  alarms 3  lead 249
+  SpO2    ok   97 %    n=200  wake   47/  621  ipc  14/ 139  e2e max   728 us  miss 0 (tot 0)  alarms 3  lead 197
+  BP      ok  116 mmHg n=200  wake   39/  432  ipc  12/ 124  e2e max   446 us  miss 0 (tot 0)  alarms 3  lead 167
+[  63.86s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 318 us after the last)
+[  64.00s] ---- report (deadline 1000 us) ----
+  HR      ok   69 bpm  n=200  wake   50/  653  ipc  15/  46  e2e max   676 us  miss 0 (tot 2)  alarms 3  lead 379
+  SpO2 ALARM   86 %    n=200  wake   46/  572  ipc  13/ 116  e2e max   592 us  miss 0 (tot 0)  alarms 4  lead 308
+  BP      ok  119 mmHg n=200  wake   36/  412  ipc  14/ 118  e2e max   426 us  miss 0 (tot 0)  alarms 3  lead 201
+[  65.86s] --- clear  SpO2 =   96 %
+[  66.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   49/  568  ipc  15/  48  e2e max   593 us  miss 0 (tot 2)  alarms 3  lead 190
+  SpO2    ok   97 %    n=200  wake   47/  838  ipc  13/ 141  e2e max   852 us  miss 0 (tot 0)  alarms 4  lead 150
+  BP      ok  120 mmHg n=200  wake   36/  392  ipc  13/ 179  e2e max   406 us  miss 0 (tot 0)  alarms 3  lead 166
+[  68.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   65/  869  ipc  17/ 140  e2e max   889 us  miss 0 (tot 2)  alarms 3  lead 245
+  SpO2    ok   97 %    n=200  wake   57/  514  ipc  15/ 148  e2e max   642 us  miss 0 (tot 0)  alarms 4  lead 170
+  BP      ok  124 mmHg n=200  wake   39/  402  ipc  15/ 166  e2e max   416 us  miss 0 (tot 0)  alarms 3  lead 167
+[  68.86s] *** ALARM  BP   =  192 mmHg  (confirmed by 3 samples, 14 us after the last)
+[  70.00s] ---- report (deadline 1000 us) ----
+  HR      ok   73 bpm  n=200  wake   62/  661  ipc  18/ 242  e2e max   685 us  miss 0 (tot 2)  alarms 3  lead 227
+  SpO2    ok   98 %    n=200  wake   52/  693  ipc  16/ 179  e2e max   702 us  miss 0 (tot 0)  alarms 4  lead 150
+  BP   ALARM  188 mmHg n=200  wake   37/  278  ipc  12/ 147  e2e max   316 us  miss 0 (tot 0)  alarms 4  lead 152
+[  70.86s] --- clear  BP   =  127 mmHg
+[  72.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   40/  509  ipc  15/  92  e2e max   535 us  miss 0 (tot 2)  alarms 3  lead 243
+  SpO2    ok   97 %    n=200  wake   40/  907  ipc  17/ 456  e2e max   928 us  miss 0 (tot 0)  alarms 4  lead 170
+  BP      ok  126 mmHg n=200  wake   39/  673  ipc  13/ 111  e2e max   690 us  miss 0 (tot 0)  alarms 4  lead 172
+[  74.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   53/  621  ipc  15/  42  e2e max   641 us  miss 0 (tot 2)  alarms 3  lead 245
+  SpO2    ok   98 %    n=200  wake   54/  574  ipc  13/ 166  e2e max   587 us  miss 0 (tot 0)  alarms 4  lead 207
+  BP      ok  123 mmHg n=200  wake   38/  330  ipc  12/  49  e2e max   344 us  miss 0 (tot 0)  alarms 4  lead 168
+[  74.05s] *** ALARM  HR   =  137 bpm   (confirmed by 3 samples, 393 us after the last)
+[  76.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  137 bpm  n=200  wake   60/  494  ipc  16/  99  e2e max   586 us  miss 0 (tot 2)  alarms 4  lead 260
+  SpO2    ok   98 %    n=200  wake   49/  433  ipc  16/ 314  e2e max   536 us  miss 0 (tot 0)  alarms 4  lead 175
+  BP      ok  120 mmHg n=200  wake   46/  997  ipc  13/ 134  e2e max  1006 us  miss 1 (tot 1)  alarms 4  lead 281
+[  76.05s] --- clear  HR   =   67 bpm
+[  78.00s] ---- report (deadline 1000 us) ----
+  HR      ok   73 bpm  n=200  wake   46/  615  ipc  15/  43  e2e max   643 us  miss 0 (tot 2)  alarms 4  lead 261
+  SpO2    ok   97 %    n=200  wake   41/  481  ipc  15/ 184  e2e max   500 us  miss 0 (tot 0)  alarms 4  lead 185
+  BP      ok  114 mmHg n=200  wake   36/  340  ipc  13/ 149  e2e max   354 us  miss 0 (tot 1)  alarms 4  lead 207
+[  80.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=200  wake   38/  469  ipc  15/ 134  e2e max   500 us  miss 0 (tot 2)  alarms 4  lead 210
+  SpO2    ok   97 %    n=200  wake   41/  717  ipc  13/ 181  e2e max   731 us  miss 0 (tot 0)  alarms 4  lead 162
+  BP      ok  115 mmHg n=200  wake   36/  411  ipc  11/  66  e2e max   429 us  miss 0 (tot 1)  alarms 4  lead 143
+[  82.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   39/  462  ipc  16/ 135  e2e max   476 us  miss 0 (tot 2)  alarms 4  lead 195
+  SpO2    ok   97 %    n=200  wake   39/  306  ipc  14/ 205  e2e max   320 us  miss 0 (tot 0)  alarms 4  lead 106
+  BP      ok  116 mmHg n=200  wake   34/  465  ipc  12/ 114  e2e max   471 us  miss 0 (tot 1)  alarms 4  lead 132
+[  83.86s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 7 us after the last)
+[  84.00s] ---- report (deadline 1000 us) ----
+  HR      ok   72 bpm  n=200  wake   50/  609  ipc  16/  88  e2e max   630 us  miss 0 (tot 2)  alarms 4  lead 197
+  SpO2 ALARM   86 %    n=200  wake   49/  509  ipc  14/ 189  e2e max   614 us  miss 0 (tot 0)  alarms 5  lead 121
+  BP      ok  117 mmHg n=200  wake   38/  346  ipc  13/ 132  e2e max   360 us  miss 0 (tot 1)  alarms 4  lead 148
+[ 146.21s] [supervisor] state MONITORING -> SHUTTING-DOWN
+[ 146.21s] [supervisor] BP sensor stopped
+[ 146.21s] [supervisor] SpO2 sensor stopped
+[ 146.21s] [supervisor] HR sensor stopped
+[ 146.21s] [supervisor] alarm engine stopped
+[ 146.21s] [supervisor] state SHUTTING-DOWN -> OFF
+[ 146.21s] [supervisor] command OFF -> OFF (forced)
+[ 146.96s] [supervisor] state OFF -> BOOTING
+[ 146.96s] [supervisor] config OK: device VG-0001, 15 settings, CRC verified
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+[ 147.01s] [supervisor] alarm engine up (pid 1810452)
+[ 147.01s] [supervisor] HR sensor started (pid 1810453), registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+[ 147.01s] [supervisor] SpO2 sensor started (pid 1810454), registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor HR: front-end initialised, registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[ 147.01s] [supervisor] BP sensor started (pid 1810455), registers [PAT:calib_sys=120,calib_dia=80]
+[ 147.01s] [supervisor] state BOOTING -> SELF-TEST
+vg_sensor SpO2: front-end initialised, registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor SpO2: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+vg_sensor BP: front-end initialised, registers [PAT:calib_sys=120,calib_dia=80]
+vg_sensor BP: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[ 147.11s] [supervisor] SELF-TEST PASSED: HR, SpO2 and BP reporting
+[ 147.11s] [supervisor] state SELF-TEST -> MONITORING
+[ 147.11s] [supervisor] command ON -> ON: monitoring (device VG-0001)
+[   2.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=194  wake   50/  412  ipc  15/ 119  e2e max   442 us  miss 0 (tot 0)  alarms 0  lead 260
+  SpO2    ok   97 %    n=194  wake   40/  611  ipc  15/ 175  e2e max   637 us  miss 0 (tot 0)  alarms 0  lead 205
+  BP      ok  124 mmHg n=194  wake   41/  476  ipc   9/  41  e2e max   497 us  miss 0 (tot 0)  alarms 0  lead 189
+[   4.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   51/  603  ipc  15/  82  e2e max   647 us  miss 0 (tot 0)  alarms 0  lead 187
+  SpO2    ok   96 %    n=200  wake   32/  237  ipc  13/  67  e2e max   253 us  miss 0 (tot 0)  alarms 0  lead 162
+  BP      ok  122 mmHg n=200  wake   42/  582  ipc  11/  65  e2e max   602 us  miss 0 (tot 0)  alarms 0  lead 139
+[   5.08s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 107 us after the last)
+[   6.00s] ---- report (deadline 1000 us) ----
+  HR      ok   73 bpm  n=200  wake   44/  582  ipc  15/  78  e2e max   602 us  miss 0 (tot 0)  alarms 0  lead 209
+  SpO2 ALARM   86 %    n=200  wake   34/  225  ipc  13/  32  e2e max   243 us  miss 0 (tot 0)  alarms 1  lead 172
+  BP      ok  124 mmHg n=200  wake   40/  608  ipc  10/  33  e2e max   628 us  miss 0 (tot 0)  alarms 0  lead 123
+[   7.08s] --- clear  SpO2 =   96 %
+[   8.00s] ---- report (deadline 1000 us) ----
+  HR      ok   68 bpm  n=200  wake   56/  566  ipc  16/  95  e2e max   584 us  miss 0 (tot 0)  alarms 0  lead 247
+  SpO2    ok   98 %    n=200  wake   38/  480  ipc  14/  99  e2e max   495 us  miss 0 (tot 0)  alarms 1  lead 215
+  BP      ok  123 mmHg n=200  wake   53/  544  ipc  11/ 115  e2e max   611 us  miss 0 (tot 0)  alarms 0  lead 158
+[  10.00s] ---- report (deadline 1000 us) ----
+  HR      ok   67 bpm  n=200  wake   41/  426  ipc  16/ 109  e2e max   442 us  miss 0 (tot 0)  alarms 0  lead 237
+  SpO2    ok   96 %    n=200  wake   31/  358  ipc  13/  99  e2e max   375 us  miss 0 (tot 0)  alarms 1  lead 149
+  BP      ok  122 mmHg n=200  wake   37/  456  ipc  10/  71  e2e max   476 us  miss 0 (tot 0)  alarms 0  lead 161
+[  10.08s] *** ALARM  BP   =  190 mmHg  (confirmed by 3 samples, 9 us after the last)
+[  12.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   42/  509  ipc  17/ 199  e2e max   556 us  miss 0 (tot 0)  alarms 0  lead 215
+  SpO2    ok   97 %    n=200  wake   40/  873  ipc  14/ 139  e2e max   888 us  miss 0 (tot 0)  alarms 1  lead 207
+  BP   ALARM  191 mmHg n=200  wake   39/  475  ipc  10/  34  e2e max   495 us  miss 0 (tot 0)  alarms 1  lead 153
+[  12.08s] --- clear  BP   =  119 mmHg
+[  14.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=200  wake   52/  636  ipc  17/ 152  e2e max   723 us  miss 0 (tot 0)  alarms 0  lead 225
+  SpO2    ok   97 %    n=200  wake   36/  529  ipc  14/ 169  e2e max   539 us  miss 0 (tot 0)  alarms 1  lead 179
+  BP      ok  113 mmHg n=200  wake   49/  591  ipc  10/  34  e2e max   612 us  miss 0 (tot 0)  alarms 1  lead 115
+[  15.08s] *** ALARM  HR   =  133 bpm   (confirmed by 3 samples, 16 us after the last)
+[  16.00s] ---- report (deadline 1000 us) ----
+  HR   ALARM  134 bpm  n=200  wake   36/  386  ipc  16/  93  e2e max   398 us  miss 0 (tot 0)  alarms 1  lead 210
+  SpO2    ok   96 %    n=200  wake   34/  201  ipc  14/ 108  e2e max   228 us  miss 0 (tot 0)  alarms 1  lead 190
+  BP      ok  113 mmHg n=200  wake   32/  233  ipc   9/  46  e2e max   253 us  miss 0 (tot 0)  alarms 1  lead 144
+[  17.08s] --- clear  HR   =   77 bpm
+[  18.00s] ---- report (deadline 1000 us) ----
+  HR      ok   74 bpm  n=200  wake   41/  517  ipc  15/  85  e2e max   518 us  miss 0 (tot 0)  alarms 1  lead 217
+  SpO2    ok   96 %    n=200  wake   32/  166  ipc  13/ 101  e2e max   181 us  miss 0 (tot 0)  alarms 1  lead 171
+  BP      ok  119 mmHg n=200  wake   36/  365  ipc  10/  31  e2e max   379 us  miss 0 (tot 0)  alarms 1  lead 169
+[  20.00s] ---- report (deadline 1000 us) ----
+  HR      ok   71 bpm  n=200  wake   45/  435  ipc  15/  32  e2e max   457 us  miss 0 (tot 0)  alarms 1  lead 274
+  SpO2    ok   97 %    n=200  wake   37/  410  ipc  14/  92  e2e max   418 us  miss 0 (tot 0)  alarms 1  lead 212
+  BP      ok  118 mmHg n=200  wake   34/  449  ipc  10/  71  e2e max   469 us  miss 0 (tot 0)  alarms 1  lead 159
+[  22.00s] ---- report (deadline 1000 us) ----
+  HR      ok   65 bpm  n=200  wake   54/  574  ipc  16/ 165  e2e max   583 us  miss 0 (tot 0)  alarms 1  lead 316
+  SpO2    ok   98 %    n=200  wake   43/  582  ipc  14/ 170  e2e max   603 us  miss 0 (tot 0)  alarms 1  lead 242
+  BP      ok  121 mmHg n=200  wake   43/  587  ipc  11/  42  e2e max   602 us  miss 0 (tot 0)  alarms 1  lead 119
+[  24.00s] ---- report (deadline 1000 us) ----
+  HR      ok   70 bpm  n=200  wake   37/  615  ipc  15/ 105  e2e max   629 us  miss 0 (tot 0)  alarms 1  lead 313
+  SpO2    ok   96 %    n=200  wake   35/  456  ipc  13/  90  e2e max   473 us  miss 0 (tot 0)  alarms 1  lead 267
+  BP      ok  124 mmHg n=200  wake   38/  254  ipc  10/  54  e2e max   263 us  miss 0 (tot 0)  alarms 1  lead 127
+[ 171.87s] [supervisor] state MONITORING -> SHUTTING-DOWN
+[ 171.87s] [supervisor] BP sensor stopped
+[ 171.87s] [supervisor] SpO2 sensor stopped
+[ 171.87s] [supervisor] HR sensor stopped
+[ 171.87s] [supervisor] alarm engine stopped
+[ 171.87s] [supervisor] state SHUTTING-DOWN -> OFF
+[ 171.87s] [supervisor] command OFF -> OFF (forced)
+[ 171.89s] [supervisor] state OFF -> BOOTING
+[ 171.89s] [supervisor] CONFIG ERROR: CRC mismatch (stored 38BC3C90, computed FA064E6C): config corrupted
+[ 171.89s] [supervisor] state BOOTING -> FAULT
+[ 171.89s] [supervisor] command ON -> FAULT: CRC mismatch (stored 38BC3C90, computed FA064E6C): config corrupted
+[ 171.91s] [supervisor] state FAULT -> SHUTTING-DOWN
+[ 171.91s] [supervisor] state SHUTTING-DOWN -> OFF
+[ 171.91s] [supervisor] state OFF -> BOOTING
+[ 171.91s] [supervisor] config OK: device VG-0001, 15 settings, CRC verified
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+[ 171.96s] [supervisor] alarm engine up (pid 1867796)
+[ 171.96s] [supervisor] HR sensor started (pid 1867797), registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+[ 171.96s] [supervisor] SpO2 sensor started (pid 1867798), registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor HR: front-end initialised, registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+vg_sensor SpO2: front-end initialised, registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor SpO2: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[ 171.96s] [supervisor] BP sensor started (pid 1867799), registers [PAT:calib_sys=120,calib_dia=80]
+[ 171.96s] [supervisor] state BOOTING -> SELF-TEST
+vg_sensor BP: front-end initialised, registers [PAT:calib_sys=120,calib_dia=80]
+vg_sensor BP: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[ 172.07s] [supervisor] SELF-TEST PASSED: HR, SpO2 and BP reporting
+[ 172.07s] [supervisor] state SELF-TEST -> MONITORING
+[ 172.07s] [supervisor] command ON -> ON: monitoring (device VG-0001)
+[ 173.12s] [supervisor] state MONITORING -> SHUTTING-DOWN
+[ 173.12s] [supervisor] BP sensor stopped
+[ 173.12s] [supervisor] SpO2 sensor stopped
+[ 173.12s] [supervisor] HR sensor stopped
+[ 173.12s] [supervisor] alarm engine stopped
+[ 173.12s] [supervisor] state SHUTTING-DOWN -> OFF
+[ 173.12s] [supervisor] command OFF -> OFF (forced)
+# stopped: Thu Dec 10 12:34:46 UTC 2026

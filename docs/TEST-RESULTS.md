@@ -14,6 +14,8 @@ Terms: **wake** = how late a sensor woke vs. its schedule; **ipc** = MsgSend →
 | v0.4 + logger thread | 180–230 µs | 11–18 µs | 0–1 |
 | v0.6 (Run 3, first 44 s) | 200–370 µs | 8–39 µs | 0–3 |
 | Under full CPU load (`vg_chaos`, both CPUs 100 % at prio 8) | **~50 µs** (BP, Run 2) | 7–9 µs | 0 |
+| v0.7 all sensors pinned to CPU 1 (Run 4, 174 s) | 120–330 µs | 1–20 µs | 0–2 |
+| **v0.7 adaptive timer lead `-A` (Run 5)** | **40–73 µs** | 9–33 µs | 0–1 |
 
 **Every simulated episode was detected in every run** (HR 133–137 bpm, SpO2 86 %, BP 187–193 mmHg), typically 100–300 µs after the sample, including under full CPU load.
 
@@ -31,7 +33,33 @@ Terms: **wake** = how late a sensor woke vs. its schedule; **ipc** = MsgSend →
 
 The v0.6 one-shot absolute re-arm did **not** remove it, so the earlier hypothesis (periodic-timer phase drift) was wrong. Current hypothesis: a VM artifact. QNX 8 uses per-core timers; after the VM is descheduled by the host, a vCPU's virtual timer and the guest's monotonic clock appear to drift apart by a fixed amount, different per vCPU. To confirm: (a) run on real hardware (Raspberry Pi 5), (b) pin all sensors to one CPU and compare, (c) add adaptive lead compensation and check if the offset disappears.
 
+## Run 4 and 5 (v0.7, 2026-12-10)
+
+**Run 4 – pinned** (`vitalguard-pinned-20261210-120337.log`, all sensors on CPU 1, 174 s, chaos twice): no stall and no offset occurred, so it neither confirms nor rules out the per-CPU hypothesis. Wake 120–330 µs, 0–2 misses per 2 s; under chaos wake fell to ~40–50 µs (busy vCPUs are not halted). All 26 episodes detected.
+
+**Run 5 – adaptive lead** (`vitalguard-adaptive-20261210-120718.log`, 32 s): each sensor learned a lead of ~140–460 µs within the first report. Average wake fell from ~150–300 µs to **40–73 µs**, alarms were detected **1–64 µs after the sample** (before: 90–280 µs), misses 0–1 per 2 s. The VM's steady timer overhead is itself an offset, and the compensator removes it.
+
+Still open: no stall happened in either run, so recovery from the large post-stall offset (Run 3) is not yet shown. Planned: a fault-injection option that delays the timer on purpose, to show the compensator absorbing a multi-millisecond offset.
+
+## Run 6 – power, configuration and watchdog (v0.8, 2026-12-10)
+`vitalguard-power-20261210-123152.log`
+
+| ID | Scenario | Result | Evidence |
+|---|---|---|---|
+| D1 | Power-on | PASS | CRC verified → sensors initialised with register settings → self-test passed → MONITORING in **0.16 s** |
+| C3 | Alarm-engine crash (`slay vg_alarm`) | PASS | Watchdog restarted it in **527 µs**; sensors reconnected (HR blind ~190 ms → fixed in v0.8.1) |
+| D3 | Power-off during an alarm | PASS | `power-off REFUSED: patient alarm active (mask 2)` during the SpO2 alarm |
+| D4 | Forced off / on | PASS | Stop order BP → SpO2 → HR → engine; back to MONITORING in 0.15 s |
+| D2 | Tampered config (`hr_high` 120 → 200) | PASS | `CRC mismatch (stored 38BC3C90, computed FA064E6C)` → FAULT, nothing started; restored → ON |
+| B3 | Debounce | working | All alarms `confirmed by 3 samples`; no false alarms in 170 s |
+| B1 | Sensor crash | not run | command typed with a placeholder; rerun in v0.8.1 |
+
+With `-A` on by default, wake averaged **32–67 µs**, ipc 9–18 µs, 0–1 misses per 2 s across the run.
+
 ## Runs
 - Run 1: `runA.log` (v0.5 build; duplicate sensors from a previous run still alive; shows the problem v0.5 fixed).
 - Run 2: v0.4, high-res timer + logger, chaos load around 34–52 s.
 - Run 3: `vitalguard-chaos-20261209-121245.log` (v0.6).
+- Run 4: `vitalguard-pinned-20261210-120337.log` (v0.7, `-c 1`).
+- Run 5: `vitalguard-adaptive-20261210-120718.log` (v0.7, `-A`).
+- Run 6: `vitalguard-power-20261210-123152.log` (v0.8).

@@ -13,13 +13,18 @@
  * high-resolution timers do not.
  * Timing (-L): plain clock_nanosleep(), for comparison.
  *
- * Usage: vg_sensor -t hr|spo2|bp [-p period_ms] [-P priority] [-n] [-L]
+ * Usage: vg_sensor -t hr|spo2|bp [-p period_ms] [-P priority] [-n] [-L] [-A] [-c cpu]
  *   -n  no abnormal episodes
  *   -L  use a normal-resolution sleep instead of the high-resolution timer
+ *   -A  adaptive timer lead: learn how late the timer fires and arm it that
+ *       much earlier (cancels a steady offset, e.g. virtual-timer drift)
+ *   -c  pin this sensor to one CPU (ThreadCtl _NTO_TCTL_RUNMASK)
+ *   -R  front-end register settings (simulated init; real device: SPI writes)
  *
  * SPDX-License-Identifier: MIT
  */
 #include <errno.h>
+#include <stdint.h>
 #include <math.h>
 #include <pthread.h>
 #include <sched.h>
@@ -83,7 +88,7 @@ static int connect_engine(void)
             fprintf(stderr, "vg_sensor: waiting for alarm engine...\n");
             said = 1;
         }
-        usleep(200000);   /* retry every 200 ms, quietly */
+        usleep(10000);    /* retry every 10 ms: keep the blind gap short after an engine restart */
     }
     return coid;
 }
@@ -137,16 +142,21 @@ static int arm_hires_timer(int64_t due_ns)
 int main(int argc, char *argv[])
 {
     int sensor = VG_HR, period_ms = 10, prio = 40, episodes = 1, lowres = 0, c;
+    int adaptive = 0, pin_cpu = -1;
+    const char *regs = NULL;
 
-    while ((c = getopt(argc, argv, "t:p:P:nL")) != -1) {
+    while ((c = getopt(argc, argv, "t:p:P:nLAc:R:")) != -1) {
         switch (c) {
         case 't': sensor = parse_sensor(optarg); break;
         case 'p': period_ms = atoi(optarg); break;
         case 'P': prio = atoi(optarg); break;
         case 'n': episodes = 0; break;
         case 'L': lowres = 1; break;
+        case 'A': adaptive = 1; break;
+        case 'c': pin_cpu = atoi(optarg); break;
+        case 'R': regs = optarg; break;   /* front-end register settings from the burned config */
         default:
-            fprintf(stderr, "usage: %s -t hr|spo2|bp [-p period_ms] [-P prio] [-n] [-L]\n", argv[0]);
+            fprintf(stderr, "usage: %s -t hr|spo2|bp [-p period_ms] [-P prio] [-n] [-L] [-A] [-c cpu]\n", argv[0]);
             return 1;
         }
     }
@@ -156,8 +166,15 @@ int main(int argc, char *argv[])
     }
 
     set_priority(prio);
+    if (pin_cpu >= 0) {
+        if (ThreadCtl(_NTO_TCTL_RUNMASK, (void *)(uintptr_t)(1u << pin_cpu)) == -1) {
+            perror("vg_sensor: ThreadCtl(_NTO_TCTL_RUNMASK)");
+            pin_cpu = -1;
+        }
+    }
     srand((unsigned)getpid());
 
+    if (regs) printf("vg_sensor %s: front-end initialised, registers [%s]\n", names[sensor], regs);
     int coid = connect_engine();
 
     const int64_t period_ns = (int64_t)period_ms * 1000000LL;
@@ -167,8 +184,11 @@ int main(int argc, char *argv[])
         chid = start_hires_timer(prio);
         if (chid == -1) lowres = 1;
     }
-    printf("vg_sensor %s: period %d ms, priority %d (FIFO), %s timer, connected\n",
-           names[sensor], period_ms, prio, lowres ? "normal (clock_nanosleep)" : "high-resolution");
+    char where[24] = "any CPU";
+    if (pin_cpu >= 0) snprintf(where, sizeof where, "CPU %d", pin_cpu);
+    printf("vg_sensor %s: period %d ms, priority %d (FIFO), %s timer%s, %s, connected\n",
+           names[sensor], period_ms, prio, lowres ? "normal (clock_nanosleep)" : "high-resolution",
+           adaptive ? " + adaptive lead" : "", where);
     fflush(stdout);
 
     vg_vital_msg_t msg;
@@ -180,12 +200,18 @@ int main(int argc, char *argv[])
 
     int64_t due = start_ns;          /* due time of the sample we are about to take */
     int busy_count = 0;
+    /* Adaptive lead: arm the timer this much before 'due'. Tracks the timer's
+       steady lateness so that we wake about LEAD_TARGET_NS late on average. */
+    const int64_t LEAD_TARGET_NS = 20000;
+    const int64_t lead_max = period_ns - 1000000;
+    int64_t lead = 0, lead_printed = 0;
     for (uint32_t seq = 0;; seq++) {
+        int64_t arm_at = due - lead;
         if (lowres) {
-            struct timespec ts = ns_to_ts(due);
+            struct timespec ts = ns_to_ts(arm_at);
             while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) == EINTR) { }
         } else {
-            if (arm_hires_timer(due) == -1) { perror("vg_sensor: timer_settime"); return 1; }
+            if (arm_hires_timer(arm_at) == -1) { perror("vg_sensor: timer_settime"); return 1; }
             struct _pulse pulse;
             if (MsgReceivePulse(chid, &pulse, sizeof pulse, NULL) == -1) {
                 perror("vg_sensor: MsgReceivePulse");
@@ -194,8 +220,20 @@ int main(int argc, char *argv[])
         }
 
         int64_t woke = now_ns();
-        int64_t late_ns = woke - due;
-        if (late_ns < 0) late_ns = 0;
+        int64_t raw_ns = woke - due;            /* signed: <0 means woke early */
+        int64_t late_ns = raw_ns < 0 ? 0 : raw_ns;
+
+        if (adaptive && raw_ns < period_ns) {   /* ignore true starvation */
+            lead += (raw_ns - LEAD_TARGET_NS) / 8;
+            if (lead < 0) lead = 0;
+            if (lead > lead_max) lead = lead_max;
+            int64_t d = lead - lead_printed;
+            if (d > 1000000 || d < -1000000) {   /* report changes over 1 ms */
+                fprintf(stderr, "vg_sensor %s: timer lead now %lld us\n",
+                        names[sensor], (long long)(lead / 1000));
+                lead_printed = lead;
+            }
+        }
 
         /* Next sample: stay on the start_ns + n*period grid; if we fell behind, skip ahead. */
         due += period_ns;
@@ -206,6 +244,7 @@ int main(int argc, char *argv[])
         msg.seq = seq;
         msg.value = simulate(sensor, seq * (period_ms / 1000.0), episodes);
         msg.wake_late_us = (uint32_t)(late_ns / 1000);
+        msg.lead_us = (uint32_t)(lead / 1000);
         msg.t_sent = ClockCycles();
 
         if (MsgSend(coid, &msg, sizeof msg, &reply, sizeof reply) == -1) {

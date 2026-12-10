@@ -1,0 +1,63 @@
+# VitalGuard log   tag: crash   started: Thu Dec 10 12:38:47 UTC 2026
+# QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[   0.00s] [supervisor] VitalGuard supervisor started, config ./vitalguard.conf
+[   0.00s] [supervisor] state OFF -> BOOTING
+[   0.00s] [supervisor] config OK: device VG-0001, 15 settings, CRC verified
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+[   0.05s] [supervisor] alarm engine up (pid 2174997)
+[   0.05s] [supervisor] HR sensor started (pid 2174998), registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+[   0.05s] [supervisor] SpO2 sensor started (pid 2174999), registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+[   0.05s] [supervisor] BP sensor started (pid 2175000), registers [PAT:calib_sys=120,calib_dia=80]
+[   0.05s] [supervisor] state BOOTING -> SELF-TEST
+vg_sensor HR: front-end initialised, registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+vg_sensor SpO2: front-end initialised, registers [MAX86141:led_red=12mA,led_ir=12mA,rate=100sps]
+vg_sensor SpO2: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+vg_sensor BP: front-end initialised, registers [PAT:calib_sys=120,calib_dia=80]
+vg_sensor BP: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[   0.15s] [supervisor] SELF-TEST PASSED: HR, SpO2 and BP reporting
+[   0.15s] [supervisor] state SELF-TEST -> MONITORING
+[   0.15s] [supervisor] ON: monitoring (device VG-0001)
+[   2.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=194  wake   50/  472  ipc  16/ 163  e2e max   497 us  miss 0 (tot 0)  alarms 0  lead 275
+  SpO2    ok   98 %    n=194  wake   49/  381  ipc   7/ 158  e2e max   397 us  miss 0 (tot 0)  alarms 0  lead 268
+  BP      ok  124 mmHg n=194  wake   39/  326  ipc  13/ 132  e2e max   340 us  miss 0 (tot 0)  alarms 0  lead 175
+[   3.08s] [supervisor] WATCHDOG: HR sensor (pid 2174998) killed by signal 9
+[   3.08s] [supervisor] WATCHDOG: HR sensor restarted as pid 2220034 in 983 us (restart #1)
+vg_sensor HR: front-end initialised, registers [MAX30001:gain=20V/V,rate=512sps,leadoff=on]
+vg_sensor HR: period 10 ms, priority 40 (FIFO), high-resolution timer + adaptive lead, any CPU, connected
+[   3.20s] !!! SENSOR TIMEOUT  HR silent for 129 ms
+[   3.20s] +++ HR sensor taken over by pid 2220034
+[   3.20s] +++ HR sensor back online
+[   4.00s] ---- report (deadline 1000 us) ----
+  HR      ok   76 bpm  n=188  wake   54/  698  ipc  53/ 574  e2e max   874 us  miss 0 (tot 0)  alarms 0  lead 205
+  SpO2    ok   96 %    n=200  wake   52/  565  ipc  52/ 665  e2e max   748 us  miss 0 (tot 0)  alarms 0  lead 205
+  BP      ok  122 mmHg n=200  wake   43/  460  ipc  21/ 225  e2e max   461 us  miss 0 (tot 0)  alarms 0  lead 170
+[   4.11s] [supervisor] WATCHDOG: alarm engine (pid 2174997) killed by signal 15
+[   4.11s] [supervisor] WATCHDOG: alarm engine restarted as pid 2248724 in 787 us (restart #1)
+vg_alarm: clock period 1000 us (normal timers align to it)
+vg_alarm: listening as 'vitalguard', priority 50 (FIFO), deadline 1000 us, 2925546179 cycles/s
+vg_alarm: limits HR 40-120 bpm, SpO2 >= 90 %, BP 80-180 mmHg, debounce 3 samples
+vg_sensor HR: lost alarm engine v(gBad file descriptor_)s,e nrseocro nSpO2n:e clting
+ost vga_lsaernms oern BP: glionset  (aBad file descriptorl)a,r mr eecnogninneec t(iBad file descriptorn)g,
+ reconnecting
+[   0.97s] *** ALARM  SpO2 =   86 %     (confirmed by 3 samples, 14 us after the last)
+[   2.00s] ---- report (deadline 1000 us) ----
+  HR      ok   78 bpm  n=199  wake   40/  286  ipc  16/ 122  e2e max   300 us  miss 0 (tot 0)  alarms 0  lead 214
+  SpO2 ALARM   86 %    n=199  wake   42/  566  ipc  13/  71  e2e max   581 us  miss 0 (tot 0)  alarms 1  lead 162
+  BP      ok  124 mmHg n=199  wake   35/  199  ipc  13/  92  e2e max   213 us  miss 0 (tot 0)  alarms 0  lead 173
+[   2.97s] --- clear  SpO2 =   97 %
+[   4.00s] ---- report (deadline 1000 us) ----
+  HR      ok   77 bpm  n=200  wake   72/ 1296  ipc  20/ 259  e2e max  1315 us  miss 2 (tot 2)  alarms 0  lead 202
+  SpO2    ok   97 %    n=200  wake   53/  820  ipc  17/ 184  e2e max   849 us  miss 0 (tot 0)  alarms 1  lead 215
+  BP      ok  126 mmHg n=200  wake   36/  767  ipc  15/ 412  e2e max   769 us  miss 0 (tot 0)  alarms 0  lead 172
+[   9.18s] [supervisor] state MONITORING -> SHUTTING-DOWN
+[   9.18s] [supervisor] BP sensor stopped
+[   9.18s] [supervisor] SpO2 sensor stopped
+[   9.18s] [supervisor] HR sensor stopped
+[   9.18s] [supervisor] alarm engine stopped
+[   9.18s] [supervisor] state SHUTTING-DOWN -> OFF
+[   9.18s] [supervisor] command OFF -> OFF (forced)
+# stopped: Thu Dec 10 12:38:56 UTC 2026

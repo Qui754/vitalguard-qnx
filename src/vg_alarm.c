@@ -11,7 +11,10 @@
  *   ipc  = MsgSend -> MsgReceive time (QNX message passing)
  *   e2e  = wake + ipc  (sample due -> alarm engine has it)
  *
- * Usage: vg_alarm [-P priority] [-d deadline_us]
+ * Usage: vg_alarm [-P priority] [-d deadline_us] [-H hr_high] [-h hr_low]
+ *                 [-O spo2_low] [-B bp_high] [-b bp_low] [-n debounce]
+ *   -n  an alarm starts (and clears) only after n consecutive samples, so a
+ *       single motion spike cannot raise a false alarm (default 3)
  *
  * SPDX-License-Identifier: MIT
  */
@@ -37,6 +40,8 @@ typedef struct {
     int      alarm;
     int      stale;
     pid_t    owner;            /* process currently serving this sensor type */
+    uint32_t lead_us;          /* sensor's adaptive timer lead (-A)          */
+    int      oor_n, ok_n;      /* consecutive out-of-range / in-range samples */
     uint32_t period_us;
     uint64_t last_rx;          /* ClockCycles() of last reading */
     int32_t  last_value;
@@ -62,6 +67,7 @@ static sensor_state_t st[VG_NSENSORS];
 static uint64_t cps;            /* ClockCycles per second */
 static uint64_t t0;             /* start time in cycles   */
 static uint32_t deadline_us = 1000;
+static int hr_high = 120, hr_low = 40, spo2_low = 90, bp_high = 180, bp_low = 80, debounce = 3;
 
 /*
  * Non-blocking logging. The alarm path must never wait on slow I/O (a serial
@@ -144,9 +150,9 @@ static void set_priority(int prio)
 static int out_of_range(int s, int32_t v)
 {
     switch (s) {
-    case VG_HR:   return v > 120 || v < 40;
-    case VG_SPO2: return v < 90;
-    case VG_BP:   return v > 180 || v < 80;
+    case VG_HR:   return v > hr_high || v < hr_low;
+    case VG_SPO2: return v < spo2_low;
+    case VG_BP:   return v > bp_high || v < bp_low;
     default:      return 0;
     }
 }
@@ -165,6 +171,7 @@ static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
     s->period_us = m->period_us;
     s->last_rx = now;
     s->last_value = m->value;
+    s->lead_us = m->lead_us;
 
     s->n++;
     s->total_n++;
@@ -180,11 +187,15 @@ static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
         s->total_misses++;
     }
 
-    int alarm = out_of_range(m->sensor, m->value);
+    if (out_of_range(m->sensor, m->value)) { s->oor_n++; s->ok_n = 0; }
+    else                                   { s->ok_n++;  s->oor_n = 0; }
+    int alarm = s->alarm;
+    if (!s->alarm && s->oor_n >= debounce) alarm = 1;   /* confirmed by n samples */
+    else if (s->alarm && s->ok_n >= debounce) alarm = 0;
     if (alarm && !s->alarm) {
         s->total_alarms++;
-        vlog("[%7.2fs] *** ALARM  %-4s = %4d %-4s  (detected %u us after sample)\n",
-               secs_since_start(now), names[m->sensor], m->value, units[m->sensor], e2e_us);
+        vlog("[%7.2fs] *** ALARM  %-4s = %4d %-4s  (confirmed by %d samples, %u us after the last)\n",
+               secs_since_start(now), names[m->sensor], m->value, units[m->sensor], debounce, e2e_us);
     } else if (!alarm && s->alarm) {
         vlog("[%7.2fs] --- clear  %-4s = %4d %s\n",
                secs_since_start(now), names[m->sensor], m->value, units[m->sensor]);
@@ -221,12 +232,12 @@ static void on_tick(uint32_t tick)
         sensor_state_t *s = &st[i];
         if (!s->seen) continue;
         uint32_t n = s->n ? s->n : 1;
-        vlog("  %-4s %5s %4d %-4s n=%3u  wake %4u/%5u  ipc %3u/%4u  e2e max %5u us  miss %u (tot %u)  alarms %u\n",
+        vlog("  %-4s %5s %4d %-4s n=%3u  wake %4u/%5u  ipc %3u/%4u  e2e max %5u us  miss %u (tot %u)  alarms %u  lead %u\n",
                names[i], s->stale ? "STALE" : (s->alarm ? "ALARM" : "ok"),
                s->last_value, units[i], s->n,
                (uint32_t)(s->wake_sum_us / n), s->wake_max_us,
                (uint32_t)(s->ipc_sum_us / n), s->ipc_max_us,
-               s->e2e_max_us, s->misses, s->total_misses, s->total_alarms);
+               s->e2e_max_us, s->misses, s->total_misses, s->total_alarms, s->lead_us);
         s->n = 0;
         s->wake_sum_us = s->ipc_sum_us = s->e2e_sum_us = 0;
         s->wake_max_us = s->ipc_max_us = s->e2e_max_us = 0;
@@ -238,12 +249,18 @@ int main(int argc, char *argv[])
 {
     int prio = 50, c;
 
-    while ((c = getopt(argc, argv, "P:d:")) != -1) {
+    while ((c = getopt(argc, argv, "P:d:H:h:O:B:b:n:")) != -1) {
         switch (c) {
         case 'P': prio = atoi(optarg); break;
         case 'd': deadline_us = (uint32_t)atoi(optarg); break;
+        case 'H': hr_high = atoi(optarg); break;
+        case 'h': hr_low = atoi(optarg); break;
+        case 'O': spo2_low = atoi(optarg); break;
+        case 'B': bp_high = atoi(optarg); break;
+        case 'b': bp_low = atoi(optarg); break;
+        case 'n': debounce = atoi(optarg) > 0 ? atoi(optarg) : 1; break;
         default:
-            fprintf(stderr, "usage: %s [-P prio] [-d deadline_us]\n", argv[0]);
+            fprintf(stderr, "usage: %s [-P prio] [-d deadline_us] [-H hr_high] [-h hr_low] [-O spo2_low] [-B bp_high] [-b bp_low] [-n debounce]\n", argv[0]);
             return 1;
         }
     }
@@ -286,6 +303,8 @@ int main(int argc, char *argv[])
     start_logger(10);   /* below the shell/sshd, far below the alarm path */
     printf("vg_alarm: listening as '%s', priority %d (FIFO), deadline %u us, %llu cycles/s\n",
            VG_SERVICE_NAME, prio, deadline_us, (unsigned long long)cps);
+    printf("vg_alarm: limits HR %d-%d bpm, SpO2 >= %d %%, BP %d-%d mmHg, debounce %d samples\n",
+           hr_low, hr_high, spo2_low, bp_low, bp_high, debounce);
     fflush(stdout);
 
     uint32_t tick = 0;
@@ -317,6 +336,16 @@ int main(int argc, char *argv[])
 
         if (m.type == _IO_CONNECT) {           /* sent by name_open() */
             MsgReply(rcvid, EOK, NULL, 0);
+            continue;
+        }
+        if (m.type == VG_MSG_STATUS) {         /* asked by the supervisor */
+            vg_status_reply_t r = { 0, 0, 0, 0 };
+            for (int i = 0; i < VG_NSENSORS; i++) {
+                if (st[i].seen)  r.seen_mask  |= 1u << i;
+                if (st[i].stale) r.stale_mask |= 1u << i;
+                if (st[i].alarm) r.alarm_mask |= 1u << i;
+            }
+            MsgReply(rcvid, EOK, &r, sizeof r);
             continue;
         }
         if (m.type > _IO_BASE && m.type <= _IO_MAX) {

@@ -249,3 +249,4 @@ vg_sensor BP: period 10 ms, priority 40 (FIFO), high-resolution timer, connected
   BP      ok  118 mmHg n=200  wake 3273/ 3828  ipc   2/ 157  e2e max  3830 us  miss 200 (tot 6138)  alarms 5
 [ 106.07s] *** ALARM  SpO2 =   86 %     (detected 3374 us after sample)
 # stopped: Wed Dec  9 12:14:33 UTC 2026
+# stopped: Wed Dec  9 12:27:33 UTC 2026
