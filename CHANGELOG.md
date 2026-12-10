@@ -8,6 +8,14 @@ All dates are JST (UTC+9). Target: QNX SDP 8.0 (GA 8.0.6), x86_64 QEMU VM built 
 - Watchdog / restart of crashed processes (high-availability demo).
 - Live dashboard for the video; README results charts.
 
+## v0.8.3 – 2026-12-10 22:05
+- Saving never overwrites anything on the PC (the user's rule: old files may hold evidence for problems not yet found):
+  - `make logs`: new log → copied; identical → left alone; same name but different → saved beside it as `<name>_copy-<date>.log`.
+  - `make snapshot`: if `versions/<version>` already exists and differs, the new copy goes to `versions/<version>-<date>`.
+  - `make backup`: always a new time-stamped file; refuses to replace one.
+  - `scp -p` keeps the target's file times.
+- Verified the v0.8.2 fix (Run 8, test B1): killed HR sensor's slot freed at once, restarted in 521 µs, no SENSOR TIMEOUT.
+
 ## v0.8.2 – 2026-12-10 21:55
 - vg_alarm: frees a sensor's slot the moment its process dies (QNX `_PULSE_CODE_DISCONNECT`, matched by `scoid`), so a watchdog-restarted sensor is accepted at once (test B1: HR was silent 129 ms while the dead process still held the slot).
 - Saving to the PC disk is the primary home (GitHub is an extra copy):

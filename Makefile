@@ -31,22 +31,37 @@ WIN_RESULTS ?= $(PC_QNX)/results
 VERSION     ?= $(shell awk 'NR==1{print $$2}' VERSION.txt 2>/dev/null)
 STAMP       := $(shell date +%Y%m%d-%H%M%S)
 
+# Rule for everything saved on the PC: NEVER overwrite.
+#  - a file that is new is copied;
+#  - an identical file is left alone;
+#  - a file that exists but differs is saved next to it with a time stamp.
+
 # Run logs from the target -> QNX\results (not committed to git)
 logs:
-	mkdir -p $(WIN_RESULTS)
-	scp 'root@$(TARGET_IP):/tmp/vitalguard-*.log' $(WIN_RESULTS)/
-	@ls -1t $(WIN_RESULTS)/*.log | head -5
+	mkdir -p $(WIN_RESULTS) $(BUILD)/incoming
+	rm -f $(BUILD)/incoming/*.log
+	scp -p 'root@$(TARGET_IP):/tmp/vitalguard-*.log' $(BUILD)/incoming/
+	@for f in $(BUILD)/incoming/*.log; do n=$$(basename $$f); d=$(WIN_RESULTS)/$$n; \
+	  if [ ! -e $$d ]; then cp -p $$f $$d && echo "  new      $$n"; \
+	  elif cmp -s $$f $$d; then echo "  kept     $$n (already saved, identical)"; \
+	  else d2=$(WIN_RESULTS)/$${n%.log}_copy-$(STAMP).log; cp -p $$f $$d2 && \
+	       echo "  DIFFERS  $$n -> saved as $$(basename $$d2), original untouched"; fi; done
 
 # Source as it is now -> QNX\versions\<version>  (version = 2nd word of VERSION.txt)
 snapshot:
 	@test -n "$(VERSION)" || { echo "VERSION.txt missing"; exit 1; }
-	mkdir -p $(PC_QNX)/versions/$(VERSION)
-	tar -cf - --exclude=./build --exclude=./results --exclude=./.git . | tar -xf - -C $(PC_QNX)/versions/$(VERSION)
-	@echo "snapshot: versions/$(VERSION)"
+	@rm -rf $(BUILD)/snap && mkdir -p $(BUILD)/snap
+	@tar -cf - --exclude=./build --exclude=./results --exclude=./.git . | tar -xf - -C $(BUILD)/snap
+	@d=$(PC_QNX)/versions/$(VERSION); \
+	if [ ! -e $$d ]; then mkdir -p $$d && cp -rp $(BUILD)/snap/. $$d/ && echo "  snapshot: versions/$(VERSION) (new)"; \
+	elif diff -rq $(BUILD)/snap $$d >/dev/null; then echo "  snapshot: versions/$(VERSION) already saved, identical"; \
+	else d2=$$d-$(STAMP); mkdir -p $$d2 && cp -rp $(BUILD)/snap/. $$d2/ && \
+	     echo "  snapshot: versions/$(VERSION) differs -> saved as versions/$(VERSION)-$(STAMP), original untouched"; fi
 
-# Whole repo incl. git history -> QNX\backups\vitalguard-<date>.tar.gz
+# Whole repo incl. git history -> QNX\backups\vitalguard-<date>.tar.gz (new file every time)
 backup:
 	mkdir -p $(PC_QNX)/backups
+	@test ! -e $(PC_QNX)/backups/vitalguard-$(STAMP).tar.gz || { echo "backup exists, not overwriting"; exit 1; }
 	tar -czf $(PC_QNX)/backups/vitalguard-$(STAMP).tar.gz --exclude=./build .
 	@ls -1t $(PC_QNX)/backups | head -3
 
