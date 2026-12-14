@@ -1,3 +1,3 @@
-VitalGuard v0.8.3 – 2026-12-10 (JST)
+VitalGuard v0.9.0 – 2026-12-11 (JST)
 Snapshot of the source as built and tested. See CHANGELOG.md for what changed.
-Tested: Run 6 (power/config/watchdog), Run 7 (crash recovery), Run 8 (B1 slot release) – see docs/TEST-RESULTS.md.
+New: fault injection (VG_FAULT), CHECK SENSOR technical alarms, combined high-priority alarm.

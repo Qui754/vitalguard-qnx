@@ -46,6 +46,8 @@ typedef struct {
     uint32_t period_us;
     uint64_t last_rx;          /* ClockCycles() of last reading */
     int32_t  last_value;
+    int      tech;             /* technical alarm: CHECK SENSOR (v0.9) */
+    uint64_t same_since;       /* ClockCycles() when the value last changed */
     /* interval stats (reset every report) */
     uint32_t n;
     uint64_t wake_sum_us, ipc_sum_us, e2e_sum_us;
@@ -56,6 +58,7 @@ typedef struct {
     uint32_t worst_e2e_us;
     uint32_t total_misses;
     uint32_t total_alarms;
+    uint32_t total_tech;
 } sensor_state_t;
 
 typedef union {
@@ -158,6 +161,19 @@ static int out_of_range(int s, int32_t v)
     }
 }
 
+static int multi_alarm;
+
+/* Physically possible ranges; outside them the sensor, not the patient, is wrong. */
+static int plausible(int sensor, int32_t v)
+{
+    switch (sensor) {
+    case VG_HR:   return v >= 20 && v <= 250;
+    case VG_SPO2: return v >= 50 && v <= 100;
+    case VG_BP:   return v >= 40 && v <= 260;
+    }
+    return 1;
+}
+
 static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
 {
     sensor_state_t *s = &st[m->sensor];
@@ -171,6 +187,7 @@ static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
     s->stale = 0;
     s->period_us = m->period_us;
     s->last_rx = now;
+    if (m->value != s->last_value || s->same_since == 0) s->same_since = now;
     s->last_value = m->value;
     s->lead_us = m->lead_us;
 
@@ -188,6 +205,27 @@ static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
         s->total_misses++;
     }
 
+    /* v0.9: signal-quality checks first. A bad signal raises a technical alarm
+     * (CHECK SENSOR) and is NOT judged against patient limits. */
+    const char *why = NULL;
+    if (m->flags & VG_FLAG_LEADOFF)            why = "lead off / poor contact";
+    else if (!plausible(m->sensor, m->value))  why = "implausible value";
+    else if (cycles_to_us(now - s->same_since) > 5000000u) why = "value frozen for 5 s";
+    if (why && !s->tech) {
+        s->total_tech++;
+        vlog("[%7.2fs] !!! CHECK SENSOR  %-4s: %s (value %d) - patient limits not checked\n",
+             secs_since_start(now), names[m->sensor], why, m->value);
+    } else if (!why && s->tech) {
+        vlog("[%7.2fs] +++ %s signal OK again\n", secs_since_start(now), names[m->sensor]);
+    }
+    s->tech = why != NULL;
+    if (why) {
+        s->oor_n = s->ok_n = 0;
+        reply->status = 0;
+        reply->alarm_active = (uint32_t)s->alarm;
+        return;
+    }
+
     if (out_of_range(m->sensor, m->value)) { s->oor_n++; s->ok_n = 0; }
     else                                   { s->ok_n++;  s->oor_n = 0; }
     int alarm = s->alarm;
@@ -202,6 +240,16 @@ static void on_vital(const vg_vital_msg_t *m, uint64_t now, vg_reply_t *reply)
                secs_since_start(now), names[m->sensor], m->value, units[m->sensor]);
     }
     s->alarm = alarm;
+
+    /* v0.9: several vitals in alarm at once = high-priority combined alarm */
+    int nal = 0; char which[32] = "";
+    for (int i = 0; i < VG_NSENSORS; i++) if (st[i].alarm) { nal++; strcat(which, " "); strcat(which, names[i]); }
+    if (nal >= 2 && !multi_alarm)
+        vlog("[%7.2fs] *** HIGH PRIORITY: %d vital signs in alarm at once (%s ) - call for help\n",
+             secs_since_start(now), nal, which);
+    else if (nal < 2 && multi_alarm)
+        vlog("[%7.2fs] --- high-priority alarm cleared\n", secs_since_start(now));
+    multi_alarm = nal >= 2;
 
     reply->status = 0;
     reply->alarm_active = (uint32_t)alarm;
@@ -234,7 +282,7 @@ static void on_tick(uint32_t tick)
         if (!s->seen) continue;
         uint32_t n = s->n ? s->n : 1;
         vlog("  %-4s %5s %4d %-4s n=%3u  wake %4u/%5u  ipc %3u/%4u  e2e max %5u us  miss %u (tot %u)  alarms %u  lead %u\n",
-               names[i], s->stale ? "STALE" : (s->alarm ? "ALARM" : "ok"),
+               names[i], s->stale ? "STALE" : s->tech ? "CHECK" : (s->alarm ? "ALARM" : "ok"),
                s->last_value, units[i], s->n,
                (uint32_t)(s->wake_sum_us / n), s->wake_max_us,
                (uint32_t)(s->ipc_sum_us / n), s->ipc_max_us,

@@ -31,6 +31,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <time.h>
 #include <unistd.h>
 #include <sys/dispatch.h>
@@ -57,6 +58,69 @@ static int parse_sensor(const char *s)
     if (strcmp(s, "spo2") == 0) return VG_SPO2;
     if (strcmp(s, "bp") == 0)   return VG_BP;
     return -1;
+}
+
+
+/* ---- fault injection (v0.9) ------------------------------------------------
+ * VG_FAULT="HR:spike@2,SpO2:implausible@2,BP:leadoff@2"  (times in s from start)
+ * Read from the environment so sensors started by the supervisor inherit it.
+ *   spike        one sample far out of range (should NOT alarm: debounce)
+ *   implausible  1 s of physically impossible values  -> CHECK SENSOR
+ *   leadoff      3 s with the front-end lead-off flag  -> CHECK SENSOR
+ *   stuck        value frozen for 8 s                  -> CHECK SENSOR after 5 s
+ *   silent       no samples for 2 s                    -> SENSOR TIMEOUT
+ *   brady/desat/hypo  3 s of low HR 36 / SpO2 86 / BP 76 (patient scenarios)
+ *   crash        process exits at that time (supervisor restarts it)
+ */
+enum { F_SPIKE, F_IMPL, F_LEADOFF, F_STUCK, F_SILENT, F_BRADY, F_DESAT, F_HYPO, F_CRASH };
+static const char *const fault_names[] = { "spike","implausible","leadoff","stuck","silent","brady","desat","hypo","crash" };
+typedef struct { int kind; double at; } fault_t;
+static fault_t faults[8];
+static int nfaults;
+
+static void parse_faults(int sensor, const char *const *names)
+{
+    const char *env = getenv("VG_FAULT");
+    if (!env) return;
+    char buf[256]; strncpy(buf, env, sizeof buf - 1); buf[sizeof buf - 1] = 0;
+    for (char *save = NULL, *it = strtok_r(buf, ",", &save); it; it = strtok_r(NULL, ",", &save)) {
+        char *colon = strchr(it, ':'), *at = strchr(it, '@');
+        if (!colon || !at || at < colon) continue;
+        *colon = 0; *at = 0;
+        if (strcasecmp(it, names[sensor]) != 0) continue;
+        for (int k = 0; k < (int)(sizeof fault_names / sizeof *fault_names); k++)
+            if (strcmp(colon + 1, fault_names[k]) == 0 && nfaults < 8) {
+                faults[nfaults].kind = k; faults[nfaults].at = atof(at + 1);
+                printf("vg_sensor %s: FAULT INJECTION armed: %s at %.1f s\n", names[sensor], fault_names[k], faults[nfaults].at);
+                nfaults++;
+            }
+    }
+    fflush(stdout);
+}
+
+/* Applies armed faults to one sample. Returns 1 if the sample must not be sent. */
+static int apply_faults(int sensor, double t, int32_t *v, uint32_t *flags, const char *name)
+{
+    static int32_t held; static int holding;
+    int skip = 0;
+    for (int i = 0; i < nfaults; i++) {
+        double a = faults[i].at, d = t - a;
+        if (d < 0) continue;
+        switch (faults[i].kind) {
+        case F_SPIKE:   if (d < 0.0095) *v = sensor == VG_HR ? 180 : sensor == VG_SPO2 ? 70 : 230; break;
+        case F_IMPL:    if (d < 1.0) *v = sensor == VG_HR ? 300 : sensor == VG_SPO2 ? 120 : 400; break;
+        case F_LEADOFF: if (d < 3.0) *flags |= VG_FLAG_LEADOFF; break;
+        case F_STUCK:   if (d < 8.0) { if (!holding) { held = *v; holding = 1; } *v = held; } else holding = 0; break;
+        case F_SILENT:  if (d < 2.0) skip = 1; break;
+        case F_BRADY:   if (d < 3.0 && sensor == VG_HR)   *v = 36; break;
+        case F_DESAT:   if (d < 3.0 && sensor == VG_SPO2) *v = 86; break;
+        case F_HYPO:    if (d < 3.0 && sensor == VG_BP)   *v = 76; break;
+        case F_CRASH:
+            printf("vg_sensor %s: FAULT INJECTION: crashing now (t=%.2f s)\n", name, t); fflush(stdout);
+            exit(3);
+        }
+    }
+    return skip;
 }
 
 /* Simulated physiology. t = seconds since start. */
@@ -173,6 +237,7 @@ int main(int argc, char *argv[])
         }
     }
     srand((unsigned)getpid());
+    parse_faults(sensor, names);
 
     if (regs) printf("vg_sensor %s: front-end initialised, registers [%s]\n", names[sensor], regs);
     int coid = connect_engine();
@@ -242,7 +307,10 @@ int main(int argc, char *argv[])
         }
 
         msg.seq = seq;
-        msg.value = simulate(sensor, seq * (period_ms / 1000.0), episodes);
+        double t_s = seq * (period_ms / 1000.0);
+        msg.value = simulate(sensor, t_s, episodes);
+        msg.flags = 0;
+        if (nfaults && apply_faults(sensor, t_s, &msg.value, &msg.flags, names[sensor])) continue;
         msg.wake_late_us = (uint32_t)(late_ns / 1000);
         msg.lead_us = (uint32_t)(lead / 1000);
         msg.t_sent = ClockCycles();

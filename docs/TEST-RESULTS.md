@@ -58,6 +58,25 @@ Still open: no stall happened in either run, so recovery from the large post-sta
 
 With `-A` on by default, wake averaged **32–67 µs**, ipc 9–18 µs, 0–1 misses per 2 s across the run.
 
+
+## Runs 9–11 – fault injection, patient scenarios, restart storm (v0.9.0, 2026-12-11)
+
+| Test | What was injected (`VG_FAULT`) | Result | Evidence from the log |
+|---|---|---|---|
+| B3 | `HR:spike@2` – one sample HR 180 | **PASS** | No alarm: debounce needs 3 samples |
+| B4 | `SpO2:implausible@2` – SpO2 120 % for 1 s | **PASS** | `!!! CHECK SENSOR SpO2: implausible value (value 120)` at 2.06 s; `signal OK again` at 3.06 s; no patient alarm |
+| B2 | `BP:leadoff@2` – lead-off flag for 3 s | **PASS** | `!!! CHECK SENSOR BP: lead off / poor contact` at 2.06 s; report shows `CHECK`; OK again at 5.06 s |
+| B5 | `HR:stuck@4` – value frozen 8 s | **PASS** | `!!! CHECK SENSOR HR: value frozen for 5 s (value 78)` at 9.05 s (exactly 5 s); OK again at 12.06 s |
+| F04 | `SpO2:silent@8` – no samples for 2 s | **PASS** | `!!! SENSOR TIMEOUT SpO2 silent for 147 ms` at 8.20 s; `back online` at 10.06 s |
+| A5 | `HR:brady@2` – HR 36 | **PASS** | `*** ALARM HR = 36 bpm (confirmed by 3 samples, 14 us after the last)` |
+| A6 | `BP:hypo@2` – BP 76 | **PASS** | `*** ALARM BP = 76 mmHg` |
+| A7 | all three at once ("heart failing") | **PASS** | `*** HIGH PRIORITY: 2 vital signs in alarm at once ( HR SpO2 ) - call for help`, then BP joins; cleared at 5.08 s (cosmetic DEF-08: count not updated to 3) |
+| D5 | `HR:crash@0.3` – sensor crashes 0.3 s after every start | **PASS** | Restarted 5 times (789–1256 µs each), 6th crash → `HR sensor keeps crashing, not restarting` → `state MONITORING -> FAULT` at 1.99 s |
+
+**Finding (good):** in FAULT the device keeps monitoring with the healthy sensors: HR is reported as `SENSOR TIMEOUT`/`STALE`, and the SpO2 alarm at 5.08 s was still detected in 156 µs. One broken sensor does not blind the others.
+
+Logs: `vitalguard-faults-20261211-134513.log`, `vitalguard-failing-20261211-134531.log`, `vitalguard-storm-20261211-134541.log`.
+
 ## Runs
 - Run 1: `runA.log` (v0.5 build; duplicate sensors from a previous run still alive; shows the problem v0.5 fixed).
 - Run 2: v0.4, high-res timer + logger, chaos load around 34–52 s.

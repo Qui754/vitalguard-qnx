@@ -35,8 +35,11 @@ typedef struct {
     uint32_t period_us;     /* sampling period, used for stale detection     */
     uint32_t wake_late_us;  /* how late the sensor woke vs. its schedule     */
     uint32_t lead_us;       /* how early the sensor arms its timer (-A)      */
+    uint32_t flags;         /* VG_FLAG_* (v0.9)                              */
     uint64_t t_sent;        /* ClockCycles() just before MsgSend             */
 } vg_vital_msg_t;
+
+#define VG_FLAG_LEADOFF  1u   /* electrode/optical contact lost (front-end flag) */
 
 /* Alarm engine -> sensor (MsgReply). */
 typedef struct {

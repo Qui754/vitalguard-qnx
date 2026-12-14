@@ -8,6 +8,19 @@ All dates are JST (UTC+9). Target: QNX SDP 8.0 (GA 8.0.6), x86_64 QEMU VM built 
 - Watchdog / restart of crashed processes (high-availability demo).
 - Live dashboard for the video; README results charts.
 
+## v0.9.0 – 2026-12-11 (fault injection and signal-quality alarms)
+- **Fault injection** for testing: `VG_FAULT="HR:spike@2,SpO2:implausible@2,BP:leadoff@2" ./start.sh tag`. Kinds: spike, implausible, leadoff, stuck, silent, brady, desat, hypo, crash. Read from the environment, so sensors started (and restarted) by the supervisor inherit it; the log header records it.
+- **CHECK SENSOR technical alarm** in the alarm engine: lead-off flag, physically impossible value (HR 20–250, SpO2 50–100 %, BP 40–260), or a value frozen for 5 s. Bad samples are not judged against patient limits, so a sensor fault cannot raise a false patient alarm.
+- **Combined high-priority alarm** when 2 or more vital signs are in alarm at the same time.
+- Message `vg_vital_msg_t` gains a `flags` field (`VG_FLAG_LEADOFF`). Report column shows CHECK for a sensor in technical alarm.
+
+## v0.8.4 – 2026-12-10 22:45 (documents only, no code change)
+- `docs/TEST-PLAN.md` (VG-TP-001 rev A): requirements with IDs, approach, environment, entry/exit criteria, 33 test cases, defect log, traceability matrix, hardware bring-up tests.
+- `docs/hardware/VitalGuard-BOM-revA.xlsx`: 27 lines with reference designators, manufacturer part numbers, prototype and 1k prices (quoted vs estimated), power budget and battery life, price sources.
+- `docs/hardware/VitalGuard-Block-Diagrams-revA.pdf` (+ SVG/PNG): hardware and software block diagrams.
+- `HARDWARE-BOM.md` links to them.
+- Editable Word (.docx) copies of every document: test plan, test scenarios, test results, hardware BOM, block diagrams (drawings as SVG – in Word 365 right-click → Convert to Shape to edit), project plan, submission checklist and user-manual pages.
+
 ## v0.8.3 – 2026-12-10 22:05
 - Saving never overwrites anything on the PC (the user's rule: old files may hold evidence for problems not yet found):
   - `make logs`: new log → copied; identical → left alone; same name but different → saved beside it as `<name>_copy-<date>.log`.

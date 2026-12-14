@@ -1,6 +1,8 @@
 # VitalGuard wearable: sensors and bill of materials (concept)
 
-Status: **concept design** for the product VitalGuard would become. Today the software runs on QNX 8.0 in QEMU with simulated sensors; this is the hardware it is designed to move to. Part numbers are example choices for a prototype, not a qualified medical design. No prices yet (to be quoted).
+Status: **concept design** for the product VitalGuard would become. Today the software runs on QNX 8.0 in QEMU with simulated sensors; this is the hardware it is designed to move to. Part numbers are example choices for a prototype, not a qualified medical design.
+
+**Full BOM with part numbers, reference designators, prices and power budget:** `hardware/VitalGuard-BOM-revA.xlsx` (device cost ≈ $247 prototype / ≈ $108 at 1k units; battery life ≈ 21 h with 1000 mAh). **Block diagrams:** `hardware/VitalGuard-Block-Diagrams-revA.pdf`. **Test plan:** `TEST-PLAN.md`.
 
 ## 1. The sensors (what VitalGuard measures)
 

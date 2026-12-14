@@ -1,6 +1,6 @@
 #!/bin/sh
 # VitalGuard: power on (starts the supervisor, which boots everything from the burned config).
-# Usage: ./start.sh [tag]        Log: /tmp/vitalguard-<tag>-YYYYMMDD-HHMMSS.log
+# Usage: [VG_FAULT="HR:stuck@6,..."] ./start.sh [tag]        Log: /tmp/vitalguard-<tag>-YYYYMMDD-HHMMSS.log
 cd "$(dirname "$0")" || exit 1
 TAG=${1:-run}
 STAMP=$(date +%Y%m%d-%H%M%S)
@@ -12,6 +12,7 @@ sleep 1
 {
     echo "# VitalGuard log   tag: $TAG   started: $(date)"
     echo "# $(uname -a)"
+    echo "# fault injection: ${VG_FAULT:-none}"
 } > "$LOG"
 ./vg_supervisor -c ./vitalguard.conf >> "$LOG" 2>&1 &
 sleep 3
